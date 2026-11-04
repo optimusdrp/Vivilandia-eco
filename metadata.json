@@ -1,0 +1,6 @@
+{
+  "name": "Vivilândia — Plantar, Colher e Cozinhar",
+  "description": "Plataforma EdTech e ecossistema pedagógico de educação ambiental, agronomia e culinária infantil idealizado pela Prof.ª Dra. Vivi Pretz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
