@@ -22,6 +22,7 @@ import {
   CreditCard,
   ShoppingBag,
   Music,
+  Award,
 } from 'lucide-react';
 import {
   useVivilandia,
@@ -37,6 +38,7 @@ import { VisualBookEditor } from '@/components/backoffice/visual-book-editor';
 import { PlansManagement } from '@/components/backoffice/PlansManagement';
 import { CommerceAndInventoryManager } from '@/components/backoffice/CommerceAndInventoryManager';
 import { MusicRadioManager } from '@/components/backoffice/MusicRadioManager';
+import { GamificationRulesAdmin } from '@/components/backoffice/GamificationRulesAdmin';
 import { InteractivePlayerModal } from '@/components/interactive-player-modal';
 
 type FormatFilter = 'ALL' | ContentFormat;
@@ -48,6 +50,7 @@ type WorkspaceSection =
   | 'planos-saas'
   | 'loja-hibrida'
   | 'radio-musicas'
+  | 'gamificacao'
   | 'usuarios';
 
 export default function BackofficeGestoraPage() {
@@ -309,6 +312,24 @@ export default function BackofficeGestoraPage() {
 
             <button
               type="button"
+              onClick={() => setActiveSection('gamificacao')}
+              className={`w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
+                activeSection === 'gamificacao'
+                  ? 'bg-emerald-900 text-white'
+                  : 'text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <Award className="w-4 h-4 text-amber-400" />
+                Gamificação & Medalhas
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">
+                Novo
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveSection('usuarios')}
               className={`w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
                 activeSection === 'usuarios'
@@ -408,6 +429,12 @@ export default function BackofficeGestoraPage() {
                 ? 'Editor Visual de Livros Interativos (Páginas, Hotspots & Escolhas Ramificadas)'
                 : activeSection === 'planos-saas'
                 ? 'Gestão de Planos de Assinatura (Mensal & Anual • Família e Escola)'
+                : activeSection === 'loja-hibrida'
+                ? 'E-commerce Híbrido, Estoque & Combos Phygital'
+                : activeSection === 'radio-musicas'
+                ? 'Rádio & Músicas Pedagógicas da Vivilândia'
+                : activeSection === 'gamificacao'
+                ? 'Regras de Gamificação, Moedas Pedagógicas & Medalhas Ecológicas'
                 : 'Visão de Assinantes: Famílias (B2C) e Escolas Parceiras (B2B)'}
             </h1>
           </div>
@@ -796,6 +823,9 @@ export default function BackofficeGestoraPage() {
         ) : activeSection === 'radio-musicas' ? (
           /* Section 1.95: Gestão da Rádio & Músicas da Vivilândia */
           <MusicRadioManager />
+        ) : activeSection === 'gamificacao' ? (
+          /* Section 1.98: Regras de Gamificação e Medalhas Ecológicas */
+          <GamificationRulesAdmin />
         ) : (
           /* Section 2: Famílias & Escolas (Tenants Overview) */
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">

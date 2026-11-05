@@ -26,9 +26,12 @@ import {
   BookmarkCheck,
   Clock,
   Music,
+  TreePine,
+  Droplets,
 } from 'lucide-react';
 import { useVivilandia } from '@/context/vivilandia-context';
 import { useChildWellbeing } from '@/context/ChildWellbeingContext';
+import { useGamification } from '@/context/GamificationContext';
 import { canAccessContent } from '@/types/vivilandia';
 import { InteractiveBook } from '@/types/interactive-engine';
 import { InteractiveBookReader } from '@/components/crianca/InteractiveBookReader';
@@ -39,6 +42,7 @@ import { VivilandiaMusicPlayer } from '@/components/crianca/VivilandiaMusicPlaye
 import { RealGardenTracker } from '@/components/crianca/RealGardenTracker';
 import { InteractiveFamilyRecipe } from '@/components/familia/InteractiveFamilyRecipe';
 import { ChildGameArena } from '@/components/familia/child-game-arena';
+import { GamificationHub } from '@/components/crianca/GamificationHub';
 import { useVivilandiaAudio } from '@/hooks/useVivilandiaAudio';
 import { useChildPersistence } from '@/hooks/useChildPersistence';
 
@@ -50,7 +54,8 @@ type ChildSection =
   | 'mini-jogos'
   | 'album-figurinhas'
   | 'minha-horta'
-  | 'radio-musicas';
+  | 'radio-musicas'
+  | 'arvore-vida';
 
 /**
  * Livro Interativo Completo: "O Mistério da Sementinha Dourada"
@@ -400,6 +405,8 @@ export default function CriancaVivilandiaPage() {
     triggerNightSleepNow,
     unlockNightModeWithParentalGate,
   } = useChildWellbeing();
+  const { goldenSeeds: gamifiedSeeds, waterDrops, currentLevel } =
+    useGamification();
 
   const [activeSection, setActiveSection] = useState<ChildSection>('estante-livros');
   const [selectedBookId, setSelectedBookId] = useState<string>(
@@ -653,7 +660,7 @@ export default function CriancaVivilandiaPage() {
           {/* Centro: Sementinhas, Modo Sensorial Calmo (TEA), Som e Sol da Vivilândia */}
           <div className="flex flex-wrap items-center gap-2.5">
             <motion.div
-              key={activeChild.goldenSeeds}
+              key={gamifiedSeeds}
               initial={calmMode ? false : { scale: 0.9 }}
               animate={{ scale: 1 }}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl font-black shadow-sm border-2 ${
@@ -663,9 +670,22 @@ export default function CriancaVivilandiaPage() {
               }`}
             >
               <Award className="w-5 h-5" />
-              <span className="text-base">{activeChild.goldenSeeds}</span>
+              <span className="text-base">{gamifiedSeeds}</span>
               <span className="text-xs uppercase tracking-wider">Sementes</span>
             </motion.div>
+
+            {/* Gotinhas de Água */}
+            <div
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-2xl font-black shadow-sm border-2 ${
+                calmMode
+                  ? 'bg-[#E5ECE9] text-stone-800 border-[#B8C9C1]'
+                  : 'bg-sky-100 text-sky-950 border-sky-300'
+              }`}
+            >
+              <Droplets className="w-4 h-4 text-sky-600 fill-sky-600" />
+              <span className="text-base">{waterDrops}</span>
+              <span className="text-xs uppercase tracking-wider">Gotas</span>
+            </div>
 
             {/* Switch Global: Modo Sensorial Calmo (Acessibilidade / TEA) */}
             <button
@@ -817,7 +837,7 @@ export default function CriancaVivilandiaPage() {
       >
         {/* Navegação Infantil com Botões Gigantes (Espaçamento ampliado e tons pastéis no Modo Calmo) */}
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 ${
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 ${
             calmMode ? 'gap-6' : 'gap-4'
           }`}
         >
@@ -977,6 +997,38 @@ export default function CriancaVivilandiaPage() {
               </span>
               <span className="font-serif text-xl font-black block leading-tight">
                 Rádio Vivilândia
+              </span>
+            </div>
+          </motion.button>
+
+          <motion.button
+            whileHover={calmMode ? undefined : { y: -3 }}
+            whileTap={calmMode ? undefined : { scale: 0.98 }}
+            type="button"
+            onClick={() => setActiveSection('arvore-vida')}
+            className={`p-5 rounded-3xl border-4 text-left transition-all flex items-center gap-4 shadow-md ${
+              activeSection === 'arvore-vida'
+                ? calmMode
+                  ? 'bg-[#D2E0D4] border-white text-stone-900'
+                  : 'bg-emerald-600 border-white text-white shadow-emerald-400/40'
+                : calmMode
+                ? 'bg-[#F9F8F3] border-[#CCD8CD] text-stone-800 hover:border-[#ADC4AF]'
+                : 'bg-white/95 border-emerald-200 text-stone-900 hover:border-emerald-400'
+            }`}
+          >
+            <div
+              className={`w-14 h-14 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-inner ${
+                calmMode ? 'bg-[#436A49]' : 'bg-emerald-800'
+              }`}
+            >
+              <TreePine className="w-8 h-8" />
+            </div>
+            <div>
+              <span className="text-xs font-black uppercase tracking-wider opacity-85 block">
+                Nível & Medalhas
+              </span>
+              <span className="font-serif text-xl font-black block leading-tight">
+                Árvore da Vida
               </span>
             </div>
           </motion.button>
@@ -1407,6 +1459,15 @@ export default function CriancaVivilandiaPage() {
             </div>
             </div>
           </div>
+        )}
+
+        {/* SEÇÃO 6: ECOSSISTEMA DE GAMIFICAÇÃO & ÁRVORE DA VIDA */}
+        {activeSection === 'arvore-vida' && (
+          <GamificationHub
+            mode="CHILD"
+            childName={activeChild?.name || 'Ana Curiosa'}
+            onOpenParentGate={handleOpenExitParentalGate}
+          />
         )}
       </div>
 

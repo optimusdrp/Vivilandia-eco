@@ -26,6 +26,7 @@ import { InteractivePlayerModal } from '@/components/interactive-player-modal';
 import { EcosystemComparisonSection } from '@/components/public/ecosystem-comparison';
 import { PricingSection } from '@/components/public/PricingSection';
 import { ProductCatalog } from '@/components/commerce/ProductCatalog';
+import { GamifiedHeroPreview } from '@/components/public/GamifiedHeroPreview';
 
 type ShowcaseFilter =
   | 'ALL'
@@ -322,6 +323,11 @@ export default function PublicLandingPage() {
                 Gerenciar Acervo →
               </span>
             </Link>
+          </div>
+
+          {/* Widget Interativo de Gamificação Ecológica: Plante sua Primeira Sementinha */}
+          <div className="mt-12">
+            <GamifiedHeroPreview />
           </div>
         </div>
       </section>

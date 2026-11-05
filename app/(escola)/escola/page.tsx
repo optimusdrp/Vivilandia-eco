@@ -19,6 +19,7 @@ import {
   CheckCircle2,
   Music,
   ShoppingBag,
+  TreePine,
 } from 'lucide-react';
 import { useVivilandia } from '@/context/vivilandia-context';
 import { EducationalItem } from '@/types/vivilandia';
@@ -27,6 +28,7 @@ import { BnccPlanner } from '@/components/escola/BnccPlanner';
 import { InteractivePlayerModal } from '@/components/interactive-player-modal';
 import { VivilandiaMusicPlayer } from '@/components/crianca/VivilandiaMusicPlayer';
 import { ProductCatalog } from '@/components/commerce/ProductCatalog';
+import { GamificationHub } from '@/components/crianca/GamificationHub';
 import {
   HybridCartTriggerButton,
   HybridCartDrawer,
@@ -38,7 +40,8 @@ type SchoolPortalTab =
   | 'turmas_rubricas'
   | 'materiais_sala'
   | 'radio_escola'
-  | 'loja_escola';
+  | 'loja_escola'
+  | 'horta_coletiva';
 
 export default function EscolaB2BPage() {
   const {
@@ -359,6 +362,19 @@ export default function EscolaB2BPage() {
             >
               <ShoppingBag className="w-4 h-4" />
               6. Kits Escolares & Combos Phygital
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('horta_coletiva')}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === 'horta_coletiva'
+                  ? 'bg-emerald-800 text-white'
+                  : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <TreePine className="w-4 h-4 text-emerald-400" />
+              7. Horta Coletiva & Gamificação da Turma
             </button>
           </div>
 
@@ -691,6 +707,16 @@ export default function EscolaB2BPage() {
 
           {/* Tab 6: Kits Escolares & Combos Phygital */}
           {activeTab === 'loja_escola' && <ProductCatalog variant="PARENT" />}
+
+          {/* Tab 7: Horta Coletiva & Gamificação da Turma */}
+          {activeTab === 'horta_coletiva' && (
+            <div className="rounded-3xl bg-white border border-stone-200 p-6 shadow-sm">
+              <GamificationHub
+                mode="SCHOOL"
+                childName={selectedClassroom.name}
+              />
+            </div>
+          )}
         </section>
       </main>
 
