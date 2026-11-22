@@ -10,6 +10,7 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 | 22/11/2026 | L01 | Base do repositório, identidade visual proposta, landing page e lista de espera no servidor | [APLICAR-L01.md](./APLICAR-L01.md) | `vivilandia-L01.zip` |
 | 22/11/2026 | MK02 | Regras legais da divulgação (guia em checklist) e Story 1 do pré-lançamento como exemplo | [APLICAR-MK02.md](./APLICAR-MK02.md) | `vivilandia-MK02.zip` |
 | 22/11/2026 | L46 (+ L07) | Landing definitiva: 5 experiências interativas, funcionalidades com selo de situação vindo dos dados e "Garanta seu acesso" | [APLICAR-L46.md](./APLICAR-L46.md) | `vivilandia-L46.zip` |
+| 22/11/2026 | L01.6 (correção) | Permissão explícita do servidor na tabela `lista_espera` (migração `20261122_lista_espera_grants.sql`), exigida pelo Supabase em projetos novos; teste das migrações | este índice | próximo zip |
 
 ## Marketing
 

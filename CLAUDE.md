@@ -28,6 +28,8 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Servidor: rotas em `app/api`, regras em `lib/server`. Cada recurso tem `resolveX(env)` que escolhe
   o store em memória (desenvolvimento e testes) ou Supabase (RLS ligado, sem políticas para o navegador;
   o servidor usa a service role). Migrações em `supabase/migrations/AAAAMMDD_*.sql`, idempotentes.
+  Toda tabela nova precisa de `GRANT` explícito ao `service_role` (o Supabase deixou de liberar
+  tabelas novas automaticamente em 2026) e nenhum `GRANT` a `anon`/`authenticated` (teste em tests/unit/migracoes.test.ts).
 - Antes de criar algo, procure se já existe regra, componente ou helper equivalente.
 
 ## Regras do produto
