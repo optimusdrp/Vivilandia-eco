@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!--
+    Story 1 da fase 1 do pré-lançamento: apresentação da Vivilândia.
+    Fonte editável (abre no Figma, Canva, Illustrator ou Inkscape).
+    Fontes: Fraunces (títulos) e Nunito (texto), as mesmas da landing (Google Fonts, licença livre).
+    Áreas seguras do Instagram: nada importante acima de y=250 nem abaixo de y=1580 (faixas marcadas no comentário).
+    Espaço livre entre y=1410 e y=1510 para a FIGURINHA DE LINK, colocada no próprio Instagram.
+    Sem criança real: só ilustração da horta, como manda o guia docs/marketing/REGRAS.md.
+  -->
+  <defs>
+    <clipPath id="moldura"><rect x="90" y="860" width="900" height="420" rx="48"/></clipPath>
+  </defs>
+
+  <!-- Fundo creme em toda a tela (inclusive as faixas de cima e de baixo) -->
+  <rect width="1080" height="1920" fill="#fff8ec"/>
+  <!-- Faixa de terra no rodapé: decorativa, fica na área de baixo que o Instagram cobre -->
+  <path d="M0 1700c180-60 360-60 540 0s360 60 540 0v220H0z" fill="#f6e7cc"/>
+
+  <!-- ===== Zona segura: y de 250 a 1580 ===== -->
+
+  <!-- Selo "Em breve" -->
+  <rect x="90" y="290" width="420" height="64" rx="32" fill="#f4b942" fill-opacity=".35"/>
+  <text x="300" y="333" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="30" fill="#1f4a27">Em breve · pré-lançamento</text>
+
+  <!-- Título (fala com os adultos) -->
+  <text font-family="Fraunces, Georgia, serif" font-weight="600" font-size="92" fill="#1f4a27">
+    <tspan x="90" y="480">Plantar, colher</tspan>
+    <tspan x="90" y="580">e cozinhar com</tspan>
+    <tspan x="90" y="680">as crianças</tspan>
+  </text>
+
+  <!-- Apoio, na voz da Vivi -->
+  <text font-family="Nunito, sans-serif" font-size="40" fill="#57524a">
+    <tspan x="90" y="760">Estou preparando a Vivilândia: uma plataforma</tspan>
+    <tspan x="90" y="814">para famílias e escolas com crianças de 3 a 6 anos.</tspan>
+  </text>
+
+  <!-- Ilustração da horta (mesmo desenho da landing, sem pessoas) -->
+  <g clip-path="url(#moldura)">
+    <rect x="90" y="860" width="900" height="420" fill="#d6ece6"/>
+    <circle cx="860" cy="950" r="48" fill="#f4b942"/>
+    <path d="M190 960a26 26 0 0 1 50-10 20 20 0 0 1 30 18h-80z" fill="#fff"/>
+    <path d="M90 1110c160-50 320-50 460-10s300 30 440-20v200H90z" fill="#8cbf4f" fill-opacity=".55"/>
+    <path d="M120 1150c120-24 720-24 840 0v130H120z" fill="#b14a22"/>
+    <path d="M170 1168c100-12 640-12 740 0" stroke="#8f3a19" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <g id="broto">
+      <path d="M260 1150v-62" stroke="#2d6436" stroke-width="7" stroke-linecap="round"/>
+      <path d="M260 1110c-28 0-38-19-38-32 21 0 38 11 38 32z" fill="#8cbf4f"/>
+      <path d="M260 1100c26 0 36-19 36-32-21 0-36 11-36 32z" fill="#2d6436"/>
+    </g>
+    <use href="#broto" x="150"/>
+    <use href="#broto" x="300"/>
+    <g transform="rotate(-28 640 1120)">
+      <path d="M620 1090h40l-20 96z" fill="#ec8a2c"/>
+      <path d="M640 1090c-6-22-18-26-24-28 4 10 6 20 24 28zM640 1090c0-24 8-32 12-36 2 12 0 24-12 36zM640 1090c8-18 22-20 28-20-4 10-12 18-28 20z" fill="#2d6436"/>
+    </g>
+    <path d="M760 1150h100v44a22 22 0 0 1-22 22h-56a22 22 0 0 1-22-22z" fill="#2a2823"/>
+    <rect x="750" y="1140" width="120" height="14" rx="7" fill="#57524a"/>
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85">
+      <path d="M790 1126c-8-10 8-16 0-28"/><path d="M812 1122c-8-10 8-16 0-28"/><path d="M834 1126c-8-10 8-16 0-28"/>
+    </g>
+  </g>
+
+  <!-- Chamada para os adultos, logo acima do espaço da figurinha de link -->
+  <text text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="44" fill="#b14a22">
+    <tspan x="540" y="1335">Mães, pais e escolas:</tspan>
+    <tspan x="540" y="1389">entrem na lista de espera</tspan>
+  </text>
+  <!-- y 1410 a 1510: livre para a figurinha de link (colocada no Instagram) -->
+
+  <!-- Assinatura -->
+  <text x="540" y="1560" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="36" fill="#2d6436">Prof.ª Dra. Vivi Pretz</text>
+
+  <!-- ===== Fim da zona segura (y=1580). Abaixo: só fundo. ===== -->
+</svg>

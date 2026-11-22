@@ -8,6 +8,11 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 | Data | Item | O que entrou | Guia | Zip |
 |---|---|---|---|---|
 | 22/11/2026 | L01 | Base do repositório, identidade visual proposta, landing page e lista de espera no servidor | [APLICAR-L01.md](./APLICAR-L01.md) | `vivilandia-L01.zip` |
+| 22/11/2026 | MK02 | Regras legais da divulgação (guia em checklist) e Story 1 do pré-lançamento como exemplo | [APLICAR-MK02.md](./APLICAR-MK02.md) | `vivilandia-MK02.zip` |
+
+## Marketing
+
+Toda peça segue `docs/marketing/REGRAS.md` e guarda o checklist preenchido em `docs/marketing/pecas/<peça>/PUBLICACAO.md`.
 
 ## Partes do ecossistema
 
