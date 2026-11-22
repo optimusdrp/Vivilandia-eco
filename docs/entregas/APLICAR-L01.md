@@ -1,4 +1,4 @@
-# L01: novo ecossistema, landing page e lista de espera (inclui MK30)
+# L01: novo ecossistema, landing page e lista de espera
 
 ## O que o código mostrava
 
@@ -20,7 +20,7 @@
    ("estamos preparando", sem prometer o que ainda não existe), Quem é a Vivi (monograma no lugar de foto), compromissos
    de cuidado, lista de espera, dúvidas frequentes e rodapé. Também foram criadas a política de privacidade e as páginas
    "obrigado" e "erro" da lista.
-4. **Lista de espera (MK30)**: `POST /api/lista-de-espera`.
+4. **Lista de espera**: `POST /api/lista-de-espera`.
    - Coleta mínima: nome, e-mail, perfil (família, escola ou professor(a)) e origem do link. Nenhum dado de criança;
      campos extras são descartados.
    - Funciona **sem JavaScript**: formulário comum com redirecionamento 303. A origem do link é lida do endereço da
@@ -38,7 +38,7 @@
 
 ### Alternativas descartadas
 
-- **Página separada `/em-breve`** (como o MK30 sugeria): a landing inteira já é de pré-lançamento, então o formulário
+- **Página separada `/em-breve`** : a landing inteira já é de pré-lançamento, então o formulário
   ficou nela (`/#lista-de-espera`), o que dá um passo a menos para os pais.
 - **Biblioteca motion na landing**: animações em CSS puro bastam, pesam zero de JavaScript e param sozinhas com
   movimento reduzido.
@@ -51,7 +51,7 @@
   preciso um e-mail próprio do encarregado de dados e uma revisão jurídica do texto.
 - **Limite por visitante na memória**: cada instância da Vercel conta separado. Segura abusos simples, não ataques
   distribuídos. O IP vem do `x-forwarded-for`, que a Vercel preenche; em outra hospedagem, ele pode ser falsificado.
-- **Sem e-mail de confirmação**: o endereço não é verificado (envio de e-mails no item AU17).
+- **Sem e-mail de confirmação**: o endereço não é verificado (confirmação por e-mail no item AU02).
 - **Ninguém da equipe vê a lista pelo site ainda**: só pelo painel do Supabase, até existir o backoffice.
 - **LCP**: medido em ~0,6 s com "4G lento" simulado (1,6 Mbps, 150 ms, CPU 4x mais lenta), com o servidor na mesma
   máquina. Em produção, some a distância até a Vercel. Ainda não medi no endereço publicado.
@@ -111,10 +111,14 @@ Projeto inteiro (repositório novo). Os principais:
 
 ## Para depois
 
+Itens no backlog do novo ecossistema (https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj):
+
+
 - **L01.1**: aprovar a identidade com a Vivi (logo, paleta e prints do Instagram) e ajustar `app/globals.css` e as
   ilustrações.
 - **L01.2**: e-mail do encarregado de dados e revisão jurídica da política de privacidade.
 - **L01.3**: limite por visitante compartilhado entre instâncias (no Supabase).
+- **L02**: publicar no domínio definitivo e medir o LCP no endereço real.
 - **L01.4**: ver, exportar e apagar inscrições da lista no backoffice (depende do backoffice no novo repositório).
 - **L01.5**: foto autorizada da Vivi e minibiografia escrita por ela.
-- **AU17 / MK31**: e-mail de confirmação e mensagem de lançamento para a lista.
+- **AU02 / MK06**: e-mail de confirmação e mensagem de lançamento para a lista.

@@ -3,9 +3,11 @@
 Repositório novo, criado do zero em 22/11/2026. Cada entrega tem um guia `APLICAR-<item>.md`
 e um zip **acumulado** (contém o projeto inteiro desde o início deste repositório).
 
+Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
+
 | Data | Item | O que entrou | Guia | Zip |
 |---|---|---|---|---|
-| 22/11/2026 | L01 (+ MK30) | Base do repositório, identidade visual proposta, landing page e lista de espera no servidor | [APLICAR-L01.md](./APLICAR-L01.md) | `vivilandia-L01.zip` |
+| 22/11/2026 | L01 | Base do repositório, identidade visual proposta, landing page e lista de espera no servidor | [APLICAR-L01.md](./APLICAR-L01.md) | `vivilandia-L01.zip` |
 
 ## Partes do ecossistema
 

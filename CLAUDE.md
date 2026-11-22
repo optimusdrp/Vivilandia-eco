@@ -13,6 +13,9 @@ Partes do ecossistema (grupos de rotas do App Router):
 | Vivilândia das crianças | `app/(familia)/crianca` | a fazer |
 | Backoffice da equipe | `app/(backoffice)` | a fazer |
 
+Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
+(o backlog anterior pertence ao código antigo e não vale para este repositório).
+
 ## Idioma e estilo
 - Tudo em português do Brasil. Textos de tela para pais e escolas, sem termos internos.
 - Código com comentários explicando cada parte.

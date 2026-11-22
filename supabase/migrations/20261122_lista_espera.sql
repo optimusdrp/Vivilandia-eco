@@ -1,4 +1,4 @@
--- Lista de espera do pré-lançamento (item MK30 / entrega L01).
+-- Lista de espera do pré-lançamento (entrega L01).
 -- Idempotente: pode rodar mais de uma vez sem erro nem duplicar nada.
 --
 -- Coleta mínima: nome de quem responde, e-mail, perfil e origem do link.

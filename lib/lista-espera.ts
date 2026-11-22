@@ -30,7 +30,7 @@ const LIMITE_NOME = 80;
 const LIMITE_EMAIL = 254;
 
 // E-mail: conferência simples (algo@dominio.ext), sem espaços. A confirmação real
-// de que o e-mail existe fica para o envio de mensagens (item AU17 do backlog).
+// de que o e-mail existe fica para o envio de mensagens (item AU02 do backlog).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Lê um campo de texto de forma segura (aceita só string). */
