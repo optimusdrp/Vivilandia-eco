@@ -1,0 +1,55 @@
+# Vivilândia — regras do projeto
+
+Ecossistema **Plantar, Colher e Cozinhar** da Prof.ª Dra. Vivi Pretz (Instagram @profevivipretz).
+Educação ambiental e culinária infantil para famílias (crianças de 3 a 6 anos), escolas e a equipe da Vivi.
+
+Partes do ecossistema (grupos de rotas do App Router):
+
+| Parte | Pasta | Situação |
+|---|---|---|
+| Landing page (vitrine pública) | `app/(public)` + `components/public` | **feita (L01)** |
+| App dos pais | `app/(familia)` | a fazer |
+| App da escola | `app/(escola)` | a fazer |
+| Vivilândia das crianças | `app/(familia)/crianca` | a fazer |
+| Backoffice da equipe | `app/(backoffice)` | a fazer |
+
+## Idioma e estilo
+- Tudo em português do Brasil. Textos de tela para pais e escolas, sem termos internos.
+- Código com comentários explicando cada parte.
+
+## Stack
+- Next.js 15 (App Router), React 19, TypeScript strict, Tailwind v4. Alias `@/` = raiz.
+- Código na raiz: `app/`, `components/`, `lib/`, `types/`. **Não existe `src/`.**
+- Servidor: rotas em `app/api`, regras em `lib/server`. Cada recurso tem `resolveX(env)` que escolhe
+  o store em memória (desenvolvimento e testes) ou Supabase (RLS ligado, sem políticas para o navegador;
+  o servidor usa a service role). Migrações em `supabase/migrations/AAAAMMDD_*.sql`, idempotentes.
+- Antes de criar algo, procure se já existe regra, componente ou helper equivalente.
+
+## Regras do produto
+- Responsivo de 360 px ao computador, sem rolagem lateral.
+- LGPD art. 14: dados de criança só apelido e faixa etária, com consentimento do responsável;
+  nada de criança em logs, IA, exemplos ou testes.
+- Área da criança: pré-leitores, alvos grandes, áudio, sem anúncios, sem compra, sem link externo,
+  sem mecânicas que viciam.
+- IA (Gemini) só no servidor; a criança nunca conversa livremente com a IA; revisão humana.
+- Landing: animação com versão parada (`prefers-reduced-motion`), nada invisível sem JavaScript,
+  LCP < 2,5 s em 4G, nada de cookies de rastreio, nenhum link para o backoffice.
+- Marketing fala com pais e escolas, nunca com a criança (Conanda 163/2014, CDC art. 37);
+  sem rosto/nome/voz de criança real sem autorização; só prometer o que existe.
+- Preços e números exibidos vêm dos dados, nunca escritos à mão.
+
+## Segurança
+- Segredos só no servidor, nunca com `NEXT_PUBLIC_`: `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`,
+  `BACKOFFICE_ADMIN_TOKEN`, chaves de IA e pagamento.
+- Nenhum segredo, e-mail, código ou senha em logs, zips ou exemplos. Nenhum CNPJ real (use `makeCnpj` nos testes).
+- Produção nunca usa `LEADS_STORE`, `CONTA_LIMITE_POR_VISITANTE`, `CNPJ_LOOKUP=simulado` nem o provedor
+  de pagamento "simulador".
+
+## Testes (todos precisam passar)
+`npm test` (Vitest, `tests/unit`) · `npm run test:e2e` (Playwright, projetos "computador" e "celular" 360 px)
+· `npx tsc --noEmit` · `npm run lint` · `npm run build`.
+Teste de segurança importante é conferido com mutação (desfazer a proteção faz o teste falhar).
+
+## Entregas
+Cada item do backlog gera `docs/entregas/APLICAR-<item>.md`, atualiza `docs/entregas/LEIA-ME-ENTREGAS.md`
+e um zip acumulado conferido, sem segredos.

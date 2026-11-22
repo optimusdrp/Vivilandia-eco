@@ -1,0 +1,129 @@
+/*
+ * Identidade visual da Vivilândia (proposta L01).
+ * Inspiração: horta, terra e cozinha de casa.
+ *  - terra:  argila/terracota  -> botões e destaques
+ *  - folha:  verde da horta    -> títulos
+ *  - broto:  verde claro       -> detalhes
+ *  - milho:  amarelo do sol    -> realces
+ *  - creme:  fundo acolhedor
+ *  - tinta:  texto principal (contraste AA sobre o creme)
+ * Fontes servidas pelo próprio site (sem Google Fonts, sem cookies de terceiros):
+ *  - Fraunces: títulos com cara de livro infantil, sem ser infantilizada
+ *  - Nunito: texto arredondado e muito legível
+ */
+@import "tailwindcss";
+
+@theme {
+  --color-terra: #b14a22;
+  --color-terra-escura: #8f3a19;
+  --color-folha: #2d6436;
+  --color-folha-escura: #1f4a27;
+  --color-broto: #8cbf4f;
+  --color-milho: #f4b942;
+  --color-creme: #fff8ec;
+  --color-areia: #f6e7cc;
+  --color-ceu: #d6ece6;
+  --color-tinta: #2a2823;
+  --color-tinta-suave: #57524a;
+
+  --font-titulo: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-texto: "Nunito Variable", "Segoe UI", system-ui, sans-serif;
+
+  --radius-bolha: 1.75rem;
+}
+
+/*
+ * Estilos base dentro de @layer base: assim as classes do Tailwind (ex.: text-creme)
+ * sempre vencem estes padrões.
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Evita que o cabeçalho fixo cubra o título ao clicar num link da página. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-creme);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    /* Garante zero rolagem lateral no celular, mesmo com ilustrações largas. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    color: var(--color-folha-escura);
+    text-wrap: balance;
+  }
+
+  /* Foco visível e bonito para quem navega pelo teclado. */
+  :focus-visible {
+    outline: 3px solid var(--color-milho);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+/*
+ * Animações: só existem quando a pessoa NÃO pediu menos movimento.
+ * Nenhuma começa invisível: o conteúdo aparece mesmo sem JavaScript e sem animação.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .balanco {
+    animation: balanco 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .balanco-2 {
+    animation-delay: -1.3s;
+  }
+  .balanco-3 {
+    animation-delay: -2.6s;
+  }
+  .vapor {
+    animation: vapor 3s ease-in-out infinite;
+    transform-box: fill-box;
+  }
+  .sol-gira {
+    animation: gira 40s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes balanco {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes vapor {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
