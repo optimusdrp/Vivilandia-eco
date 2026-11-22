@@ -3,7 +3,7 @@
 Ecossistema **Plantar, Colher e Cozinhar** da Prof.ª Dra. Vivi Pretz (Instagram @profevivipretz).
 Educação ambiental e culinária infantil para famílias (crianças de 3 a 6 anos), escolas e a equipe da Vivi.
 
-Partes do ecossistema (grupos de rotas do App Router):
+Aplicações do ecossistema (grupos de rotas do App Router). Todas usam a mesma base comum (`lib/`, `components/`, servidor e login):
 
 | Parte | Pasta | Situação |
 |---|---|---|
@@ -12,6 +12,8 @@ Partes do ecossistema (grupos de rotas do App Router):
 | App da escola | `app/(escola)` | a fazer |
 | Vivilândia das crianças | `app/(familia)/crianca` | a fazer |
 | Backoffice da equipe | `app/(backoffice)` | a fazer |
+| Loja de materiais (e-commerce) | `app/(loja)` (rotas `/loja`) | a fazer |
+| Aplicativo para celular | a decidir (M01) | a fazer |
 
 Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 (o backlog anterior pertence ao código antigo e não vale para este repositório).
@@ -41,6 +43,8 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Marketing fala com pais e escolas, nunca com a criança (Conanda 163/2014, CDC art. 37);
   sem rosto/nome/voz de criança real sem autorização; só prometer o que existe.
 - Preços e números exibidos vêm dos dados, nunca escritos à mão.
+- Loja: aplicação própria (`app/(loja)`), só para adultos. Landing, app dos pais e app da escola apenas levam até ela;
+  nunca há loja, preço ou chamada de compra no espaço da criança nem em material que chega às crianças na escola.
 
 ## Segurança
 - Segredos só no servidor, nunca com `NEXT_PUBLIC_`: `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`,

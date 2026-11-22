@@ -15,12 +15,14 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 
 Toda peça segue `docs/marketing/REGRAS.md` e guarda o checklist preenchido em `docs/marketing/pecas/<peça>/PUBLICACAO.md`.
 
-## Partes do ecossistema
+## Aplicações do ecossistema
 
-| Parte | Situação |
+| Aplicação | Situação |
 |---|---|
 | Landing page | definitiva (L01 + L46) |
 | App dos pais | a fazer |
 | App da escola | a fazer |
 | Vivilândia das crianças | a fazer |
 | Backoffice da equipe | a fazer |
+| Loja de materiais (e-commerce) | a fazer |
+| Aplicativo para celular | a fazer |
