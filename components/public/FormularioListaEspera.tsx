@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * Formulário da lista de espera.
+ * Formulário "Garanta seu acesso" (o mesmo cadastro seguro da lista de espera).
+ * O perfil vem marcado quando o link traz ?perfil=familia|escola|professor.
  *
  * Melhoria progressiva:
  *  - Sem JavaScript: é um <form> comum que posta em /api/lista-de-espera e o servidor
@@ -24,17 +25,29 @@ const MENSAGENS_FALHA: Record<string, string> = {
   dados: "Confira os campos destacados.",
 };
 
-export function FormularioListaEspera({ perfilInicial }: { perfilInicial?: Perfil }) {
+export function FormularioListaEspera() {
   const [estado, setEstado] = useState<Estado>("parado");
   const [erros, setErros] = useState<Erros>({});
   const [falha, setFalha] = useState("");
   const [origem, setOrigem] = useState("");
+  const [perfil, setPerfil] = useState<Perfil | "">("");
   const avisoRef = useRef<HTMLDivElement>(null);
 
   // Guarda a origem do link (ex.: ?origem=stories-1) para saber qual divulgação funcionou.
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     setOrigem(limparOrigem(p.get("origem") ?? p.get("utm_source")) ?? "");
+    // O perfil pode vir no link (?perfil=escola) ou pela âncora dos botões da página
+    // (#acesso-familia, #acesso-escola). Escutamos a troca de âncora sem recarregar a página.
+    const pedido = p.get("perfil");
+    if (pedido && pedido in PERFIS) setPerfil(pedido as Perfil);
+    const lerAncora = () => {
+      const m = window.location.hash.match(/^#acesso-(familia|escola|professor)$/);
+      if (m) setPerfil(m[1] as Perfil);
+    };
+    lerAncora();
+    window.addEventListener("hashchange", lerAncora);
+    return () => window.removeEventListener("hashchange", lerAncora);
   }, []);
 
   // Leva o foco para a mensagem final, para leitores de tela anunciarem o resultado.
@@ -86,9 +99,9 @@ export function FormularioListaEspera({ perfilInicial }: { perfilInicial?: Perfi
         className="rounded-[var(--radius-bolha)] bg-white p-6 text-center shadow-sm sm:p-8"
         data-testid="lista-sucesso"
       >
-        <p className="font-[family-name:var(--font-titulo)] text-2xl text-folha-escura">Prontinho, você está na lista! 🌱</p>
+        <p className="font-[family-name:var(--font-titulo)] text-2xl text-folha-escura">Acesso garantido! 🌱</p>
         <p className="mt-3 text-tinta-suave">
-          Vamos avisar por e-mail quando a Vivilândia abrir. Se mudar de ideia, é só pedir para sair, como explicamos na{" "}
+          Enviamos o convite de acesso por e-mail, por ordem de cadastro. Se mudar de ideia, é só pedir para sair, como explicamos na{" "}
           <Link href="/privacidade" className="font-semibold text-terra underline underline-offset-4">
             política de privacidade
           </Link>
@@ -166,7 +179,8 @@ export function FormularioListaEspera({ perfilInicial }: { perfilInicial?: Perfi
                   type="radio"
                   name="perfil"
                   value={valor}
-                  defaultChecked={valor === perfilInicial}
+                  checked={perfil === valor}
+                  onChange={() => setPerfil(valor)}
                   required
                   className="size-5 accent-[var(--color-folha)]"
                 />
@@ -195,7 +209,7 @@ export function FormularioListaEspera({ perfilInicial }: { perfilInicial?: Perfi
               aria-describedby={erros.consentimento ? "le-consent-erro" : undefined}
             />
             <span className="text-sm leading-relaxed text-tinta-suave">
-              Autorizo a Vivilândia a guardar meu nome e e-mail para me avisar do lançamento, conforme a{" "}
+              Autorizo a Vivilândia a guardar meu nome e e-mail para me enviar o convite de acesso e novidades da plataforma, conforme a{" "}
               <Link href="/privacidade" className="font-semibold text-terra underline underline-offset-4">
                 política de privacidade
               </Link>
@@ -210,7 +224,7 @@ export function FormularioListaEspera({ perfilInicial }: { perfilInicial?: Perfi
           disabled={estado === "enviando"}
           className="min-h-14 rounded-full bg-terra px-6 text-lg font-extrabold text-white shadow-sm transition-colors hover:bg-terra-escura disabled:opacity-70"
         >
-          {estado === "enviando" ? "Enviando…" : "Quero ser avisado(a)"}
+          {estado === "enviando" ? "Enviando…" : "Garantir meu acesso"}
         </button>
         <p id="aviso-coleta" className="text-center text-sm text-tinta-suave">
           Não pedimos nenhum dado das crianças.

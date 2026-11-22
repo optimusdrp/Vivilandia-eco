@@ -9,6 +9,7 @@ import { MarcaBroto } from "./Ilustracoes";
 import { SITE } from "@/lib/site";
 
 export const ATALHOS = [
+  { href: "/#experimente", rotulo: "Experimente" },
   { href: "/#pilares", rotulo: "Pilares" },
   { href: "/#familias", rotulo: "Famílias" },
   { href: "/#escolas", rotulo: "Escolas" },
@@ -40,10 +41,10 @@ export function Cabecalho() {
         </nav>
 
         <Link
-          href="/#lista-de-espera"
+          href="/#acesso"
           className="inline-flex min-h-11 items-center rounded-full bg-terra px-4 text-sm font-extrabold whitespace-nowrap text-white hover:bg-terra-escura sm:px-5 sm:text-base"
         >
-          Lista de espera
+          Garantir acesso
         </Link>
       </div>
     </header>

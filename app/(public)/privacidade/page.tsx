@@ -1,5 +1,5 @@
 /**
- * Política de privacidade da lista de espera, em linguagem simples.
+ * Política de privacidade do cadastro de acesso, em linguagem simples.
  * Cobre só o que o site faz hoje (lista de espera). Quando os apps de famílias e
  * escolas existirem, este texto cresce e a versão (SITE.privacidadeVersao) muda.
  * PENDENTE: revisão por advogado(a) e e-mail próprio do encarregado de dados.
@@ -16,7 +16,7 @@ export default function PrivacidadePage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 leading-relaxed sm:px-6 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:mt-2 [&_p]:mt-4 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
       <h1 className="text-4xl font-semibold">Política de privacidade</h1>
-      <p className="text-tinta-suave">Versão de {versao}. Vale para a lista de espera da {SITE.nome}.</p>
+      <p className="text-tinta-suave">Versão de {versao}. Vale para o cadastro de acesso da {SITE.nome} e para as experiências desta página.</p>
 
       <h2>O que guardamos</h2>
       <ul>
@@ -27,13 +27,19 @@ export default function PrivacidadePage() {
         <li>A data em que você deu a autorização.</li>
       </ul>
       <p>
-        <strong>Não pedimos nenhum dado de crianças</strong> na lista de espera.
+        <strong>Não pedimos nenhum dado de crianças</strong> no cadastro.
+      </p>
+
+      <h2>As experiências desta página</h2>
+      <p>
+        O jogo, a horta, a receita, o quiz e o calendário funcionam só no seu navegador: as escolhas não são guardadas nem
+        enviadas para nós.
       </p>
 
       <h2>Para que usamos</h2>
       <p>
-        Só para avisar você sobre o lançamento da {SITE.nome} e sobre os planos para famílias e escolas. Não vendemos nem
-        emprestamos seus dados, e não usamos para anúncios.
+        Para enviar o convite de acesso da {SITE.nome}, os planos para famílias e escolas e novidades da plataforma. Não
+        vendemos nem emprestamos seus dados, e não usamos para anúncios.
       </p>
 
       <h2>Com base em quê</h2>
@@ -44,8 +50,8 @@ export default function PrivacidadePage() {
 
       <h2>Por quanto tempo</h2>
       <p>
-        Até o lançamento e os avisos seguintes, ou até você pedir para sair, o que vier primeiro. Depois disso, os dados da
-        lista de espera são apagados.
+        Até você começar a usar a plataforma (aí os dados passam para a sua conta) ou até pedir para sair, o que vier
+        primeiro. Cadastros que não forem usados são apagados depois do prazo que informarmos no convite.
       </p>
 
       <h2>Onde ficam</h2>

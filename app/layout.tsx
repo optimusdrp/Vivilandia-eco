@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.nome}`,
   },
   description:
-    `Plataforma de educação ambiental e culinária infantil criada pela ${SITE.criadora.titulo} ${SITE.criadora.nome}, para famílias e escolas com crianças de ${faixaEtariaTexto}. Entre na lista de espera.`,
+    `Plataforma de educação ambiental e culinária infantil criada pela ${SITE.criadora.titulo} ${SITE.criadora.nome}, para famílias e escolas com crianças de ${faixaEtariaTexto}, com jogo, horta, receita e calendário de plantio para experimentar. Garanta seu acesso.`,
   icons: { icon: "/icone.svg" },
 };
 

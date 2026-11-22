@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <!--
-    Story 1 da fase 1 do pré-lançamento: apresentação da Vivilândia.
+    Story 1 da fase 1: apresentação da Vivilândia (alinhado à landing definitiva, sem "em breve").
     Fonte editável (abre no Figma, Canva, Illustrator ou Inkscape).
     Fontes: Fraunces (títulos) e Nunito (texto), as mesmas da landing (Google Fonts, licença livre).
     Áreas seguras do Instagram: nada importante acima de y=250 nem abaixo de y=1580 (faixas marcadas no comentário).
@@ -18,9 +18,9 @@
 
   <!-- ===== Zona segura: y de 250 a 1580 ===== -->
 
-  <!-- Selo "Em breve" -->
-  <rect x="90" y="290" width="420" height="64" rx="32" fill="#f4b942" fill-opacity=".35"/>
-  <text x="300" y="333" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="30" fill="#1f4a27">Em breve · pré-lançamento</text>
+  <!-- Selo do tema -->
+  <rect x="90" y="290" width="480" height="64" rx="32" fill="#f4b942" fill-opacity=".35"/>
+  <text x="330" y="333" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="30" fill="#1f4a27">Educação ambiental e culinária</text>
 
   <!-- Título (fala com os adultos) -->
   <text font-family="Fraunces, Georgia, serif" font-weight="600" font-size="92" fill="#1f4a27">
@@ -31,7 +31,7 @@
 
   <!-- Apoio, na voz da Vivi -->
   <text font-family="Nunito, sans-serif" font-size="40" fill="#57524a">
-    <tspan x="90" y="760">Estou preparando a Vivilândia: uma plataforma</tspan>
+    <tspan x="90" y="760">Conheçam a Vivilândia, a plataforma que criei</tspan>
     <tspan x="90" y="814">para famílias e escolas com crianças de 3 a 6 anos.</tspan>
   </text>
 
@@ -64,7 +64,7 @@
   <!-- Chamada para os adultos, logo acima do espaço da figurinha de link -->
   <text text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="44" fill="#b14a22">
     <tspan x="540" y="1335">Mães, pais e escolas:</tspan>
-    <tspan x="540" y="1389">entrem na lista de espera</tspan>
+    <tspan x="540" y="1389">garantam seu acesso</tspan>
   </text>
   <!-- y 1410 a 1510: livre para a figurinha de link (colocada no Instagram) -->
 

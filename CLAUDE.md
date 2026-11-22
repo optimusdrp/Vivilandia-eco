@@ -7,7 +7,7 @@ Partes do ecossistema (grupos de rotas do App Router):
 
 | Parte | Pasta | Situação |
 |---|---|---|
-| Landing page (vitrine pública) | `app/(public)` + `components/public` | **feita (L01)** |
+| Landing page (vitrine pública) | `app/(public)` + `components/public` | **definitiva (L01 + L46)** |
 | App dos pais | `app/(familia)` | a fazer |
 | App da escola | `app/(escola)` | a fazer |
 | Vivilândia das crianças | `app/(familia)/crianca` | a fazer |
@@ -35,6 +35,7 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Área da criança: pré-leitores, alvos grandes, áudio, sem anúncios, sem compra, sem link externo,
   sem mecânicas que viciam.
 - IA (Gemini) só no servidor; a criança nunca conversa livremente com a IA; revisão humana.
+- Landing: nada de "em breve"; o que ainda não existe aparece com o selo "Em preparação" vindo de `lib/plataforma.ts`.
 - Landing: animação com versão parada (`prefers-reduced-motion`), nada invisível sem JavaScript,
   LCP < 2,5 s em 4G, nada de cookies de rastreio, nenhum link para o backoffice.
 - Marketing fala com pais e escolas, nunca com a criança (Conanda 163/2014, CDC art. 37);

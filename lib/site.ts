@@ -21,8 +21,8 @@ export const SITE = {
     rotulo: "mensagem direta no Instagram @profevivipretz",
     href: "https://www.instagram.com/profevivipretz/",
   },
-  /** Versão do texto de privacidade aceito na lista de espera (gravada junto com cada inscrição). */
-  privacidadeVersao: "2026-11-22",
+  /** Versão do texto de privacidade aceito no cadastro de acesso (gravada junto com cada inscrição). */
+  privacidadeVersao: "2026-11-22.2",
 } as const;
 
 export const instagramUrl = `https://www.instagram.com/${SITE.criadora.instagram}/`;

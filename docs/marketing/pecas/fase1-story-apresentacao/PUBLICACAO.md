@@ -1,4 +1,4 @@
-# Story 1 · Fase 1 do pré-lançamento: apresentação da Vivilândia
+# Story 1 · Fase 1: apresentação da Vivilândia
 
 Arquivos desta pasta:
 - `story.svg`: **fonte editável** (Figma, Canva, Illustrator ou Inkscape), com as fontes Fraunces e Nunito.
@@ -7,32 +7,32 @@ Arquivos desta pasta:
 ## 1. Briefing
 | | |
 |---|---|
-| Objetivo | Apresentar a Vivilândia e levar adultos à lista de espera |
+| Objetivo | Apresentar a Vivilândia e levar adultos a garantir o acesso e experimentar as amostras da landing |
 | Público | Mães, pais e responsáveis de crianças de 3 a 6 anos e escolas de educação infantil |
-| Fase | Fase 1 do pré-lançamento: apresentação |
+| Fase | Fase 1: apresentação |
 | Canal | Stories do perfil @profevivipretz (a mesma arte serve para o feed, recortada em 1080 × 1350) |
-| Chamada | Entrar na lista de espera (figurinha de link) |
+| Chamada | Garantir o acesso (figurinha de link) |
 
 ## 2. Conferência de fatos
 | O que a peça diz | Existe hoje? | Fonte |
 |---|---|---|
-| "Em breve · pré-lançamento" | Sim, a plataforma está em preparação | Landing L01 |
-| "Estou preparando a Vivilândia" | Sim, dito como preparação, não como pronto | Backlog |
+| "Educação ambiental e culinária" | Sim | Landing |
+| "Conheçam a Vivilândia, a plataforma que criei" | Sim: a landing tem experiências que funcionam e mostra o que está em preparação com selo | Landing L46 |
 | "Famílias e escolas" | Sim, são os dois públicos da landing | Landing L01 |
 | "Crianças de 3 a 6 anos" | Sim | `lib/site.ts` (faixaEtaria) |
 | "Prof.ª Dra. Vivi Pretz" | Sim, título confirmado | Instruções do projeto |
-| Lista de espera | **Pronta no código, mas ainda não publicada no domínio definitivo** | Item **L02** |
+| Cadastro "Garanta seu acesso" | **Pronto no código, mas ainda não publicado no domínio definitivo** | Item **L02** |
 
 > ⚠️ **Não publicar ainda.** A figurinha de link precisa apontar para a landing nova no ar, com o Supabase configurado
 > (item L02). Hoje, `vivilandia.vercel.app` mostra um modelo genérico que não é a Vivilândia.
 
 ## 3. Roteiro
 Uma tela só, para ler em 5 segundos:
-1. Selo "Em breve · pré-lançamento".
+1. Selo "Educação ambiental e culinária".
 2. Título para os adultos: "Plantar, colher e cozinhar com as crianças".
-3. Apoio na voz da Vivi: o que ela está preparando e para quem.
+3. Apoio na voz da Vivi: o que ela criou e para quem.
 4. Ilustração da horta, a mesma da landing, sem pessoas.
-5. Chamada: "Mães, pais e escolas: entrem na lista de espera".
+5. Chamada: "Mães, pais e escolas: garantam seu acesso".
 6. Figurinha de link no espaço livre, com a assinatura logo abaixo.
 
 Sequência sugerida da fase 1 (próximas peças, a produzir): Story 2 (enquete), Story 3 (caixa de pergunta) e o
@@ -43,7 +43,7 @@ carrossel dos três pilares (MK09).
 ### Figurinhas (adicionadas no Instagram)
 | Figurinha | Onde | Conteúdo |
 |---|---|---|
-| **Link** | No espaço livre logo abaixo da chamada, centralizada | Texto: `Lista de espera`; link: `https://<domínio definitivo>/?origem=stories-f1-apresentacao#lista-de-espera` |
+| **Link** | No espaço livre logo abaixo da chamada, centralizada | Texto: `Garantir acesso`; link: `https://<domínio definitivo>/?origem=stories-f1-apresentacao#acesso` |
 | **Enquete** (no Story 2, com fundo liso) | Centro | "Vocês já plantaram algo em casa com as crianças?" · `Já plantamos 🌱` / `Ainda não` |
 | **Caixa de pergunta** (no Story 3) | Centro | "O que você quer saber sobre a Vivilândia?" |
 | **Contagem regressiva** | **Não usar agora** | Só quando houver data de lançamento confirmada (L30). Sem data, a contagem seria pressa falsa |
@@ -51,10 +51,11 @@ carrossel dos três pilares (MK09).
 As figurinhas também conversam com adultos ("vocês", "você"), nunca com a criança.
 
 ### Legenda (para a versão no feed)
-> Estou preparando algo que sonho há muito tempo: a **Vivilândia**, uma plataforma de educação ambiental e culinária
-> para famílias e escolas com crianças de 3 a 6 anos. Plantar, colher e cozinhar, com calma e com a mão na terra. 🌱
+> Conheçam a **Vivilândia**, a plataforma de educação ambiental e culinária que criei para famílias e escolas com
+> crianças de 3 a 6 anos. Plantar, colher e cozinhar, com calma e com a mão na terra. 🌱
 >
-> Mães, pais e escolas: a lista de espera já está aberta. O link está na bio.
+> No site dá para experimentar agora: o jogo da semente ao prato, uma horta virtual, uma receita sem fogo e o
+> calendário do que plantar na sua região. Mães, pais e escolas: garantam seu acesso pelo link da bio.
 >
 > #educacaoinfantil #hortaemcasa #culinariainfantil #educacaoambiental #hortanaescola
 
@@ -64,9 +65,9 @@ Link da bio: `https://<domínio definitivo>/?origem=instagram-bio`.
 
 ### Texto alternativo (versão do feed)
 > Ilustração de uma horta com três brotos num canteiro de terra, uma cenoura colhida e uma panela soltando vapor, sob
-> um sol amarelo. Texto: "Em breve · pré-lançamento. Plantar, colher e cozinhar com as crianças. Estou preparando a
-> Vivilândia: uma plataforma para famílias e escolas com crianças de 3 a 6 anos. Mães, pais e escolas: entrem na
-> lista de espera. Prof.ª Dra. Vivi Pretz."
+> um sol amarelo. Texto: "Educação ambiental e culinária. Plantar, colher e cozinhar com as crianças. Conheçam a
+> Vivilândia, a plataforma que criei para famílias e escolas com crianças de 3 a 6 anos. Mães, pais e escolas:
+> garantam seu acesso. Prof.ª Dra. Vivi Pretz."
 
 Os Stories não têm campo próprio de texto alternativo. Por isso, todo o texto importante está escrito na arte, com bom contraste.
 
@@ -97,17 +98,17 @@ dormiram. Compare com outro horário na semana seguinte.
 - [x] Sem cena de risco (a panela aparece sozinha, sem criança por perto).
 
 **C. Verdade**
-- [x] Tudo dito como preparação; a faixa etária vem de `lib/site.ts`.
+- [x] Só fala do que existe (a landing com experiências e o cadastro de acesso); a faixa etária vem de `lib/site.ts`. O que ainda não existe não aparece na peça.
 - [x] Sem preço, data ou número inventado.
 - [x] Sem promessa de resultado nem afirmação de saúde.
 - [x] Sem depoimento.
 - [x] Credencial confirmada (Prof.ª Dra.).
 
 **D. Identificação**
-- [x] Post próprio, deixa claro que é o projeto dela ("Estou preparando…"). Sem parceria, então sem #publi.
+- [x] Post próprio, deixa claro que é o projeto dela ("a plataforma que criei"). Sem parceria, então sem #publi.
 
 **E. Dados**
-- [x] A lista de espera pede só dados do adulto.
+- [x] O cadastro de acesso pede só dados do adulto.
 - [x] Sem anúncio pago nesta peça.
 - [x] Link com origem, sem pixel.
 - [x] Sem sorteio.
@@ -122,6 +123,6 @@ dormiram. Compare com outro horário na semana seguinte.
 - [x] Fontes e cores da proposta da landing (o kit MK03 ainda não existe).
 
 **G. Aprovação**
-- [ ] Revisão da Vivi (texto na voz dela e o "sonho há muito tempo" da legenda, que precisa ser verdade para ela).
+- [ ] Revisão da Vivi (texto na voz dela).
 - [ ] Segunda pessoa conferiu.
 - [ ] **Landing no domínio definitivo (L02).** Bloqueia a publicação.
