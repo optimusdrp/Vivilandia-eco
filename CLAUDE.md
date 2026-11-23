@@ -54,6 +54,9 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Nenhum segredo, e-mail, código ou senha em logs, zips ou exemplos. Nenhum CNPJ real (use `makeCnpj` nos testes).
 - Produção nunca usa `LEADS_STORE`, `CONTA_LIMITE_POR_VISITANTE`, `CNPJ_LOOKUP=simulado` nem o provedor
   de pagamento "simulador".
+- Incidente de segurança (vazamento, invasão, chave exposta): seguir `docs/operacao/INCIDENTES.md`
+  (prazos com `npm run incidente:prazos -- AAAA-MM-DD`). Logs sem dado pessoal nem objeto de erro inteiro
+  (teste em tests/unit/logs-sem-dados-pessoais.test.ts).
 
 ## Testes (todos precisam passar)
 `npm test` (Vitest, `tests/unit`) · `npm run test:e2e` (Playwright, projetos "computador" e "celular" 360 px)
