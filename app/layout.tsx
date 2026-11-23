@@ -8,6 +8,8 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/nunito";
 import "./globals.css";
 import { SITE, faixaEtariaTexto } from "@/lib/site";
+import { emAmbienteDeTestes } from "@/lib/ambiente";
+import { FaixaAmbienteDeTestes } from "@/components/FaixaAmbienteDeTestes";
 
 export const metadata: Metadata = {
   title: {
@@ -17,6 +19,8 @@ export const metadata: Metadata = {
   description:
     `Plataforma de educação ambiental e culinária infantil criada pela ${SITE.criadora.titulo} ${SITE.criadora.nome}, para famílias e escolas com crianças de ${faixaEtariaTexto}, com jogo, horta, receita e calendário de plantio para experimentar. Garanta seu acesso.`,
   icons: { icon: "/icone.svg" },
+  // Ambiente de testes (AMBIENTE_DE_TESTES=sim): buscadores não indexam nenhuma página.
+  ...(emAmbienteDeTestes() ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -28,7 +32,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        {/* Faixa "Ambiente de testes": só aparece com AMBIENTE_DE_TESTES=sim. */}
+        <FaixaAmbienteDeTestes />
+        {children}
+      </body>
     </html>
   );
 }

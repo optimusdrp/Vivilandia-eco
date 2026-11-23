@@ -9,5 +9,7 @@ export default defineConfig({
       "server-only": fileURLToPath(new URL("./tests/unit/stubs/server-only.ts", import.meta.url)),
     },
   },
+  // Componentes .tsx usados nos testes: mesmo JSX automático do React 19 que o Next usa.
+  esbuild: { jsx: "automatic" },
   test: { include: ["tests/unit/**/*.test.ts"], environment: "node" },
 });

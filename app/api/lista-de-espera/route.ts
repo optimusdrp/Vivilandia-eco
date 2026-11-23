@@ -17,7 +17,7 @@
  */
 import { NextResponse } from "next/server";
 import { validarInscricao, limparOrigem } from "@/lib/lista-espera";
-import { ConfiguracaoInvalida, resolveListaEspera } from "@/lib/server/lista-espera";
+import { ConfiguracaoInvalida, ErroAoGravar, resolveListaEspera } from "@/lib/server/lista-espera";
 import { criarLimitador, ipDaRequisicao } from "@/lib/server/limite";
 
 // Sempre roda no servidor Node, a cada pedido (nada em cache).
@@ -111,7 +111,12 @@ export async function POST(req: Request) {
     return responder(corpo.formulario, req, 200, { ok: true });
   } catch (e) {
     // Log sem dados pessoais: só o tipo do problema.
-    console.error(e instanceof ConfiguracaoInvalida ? `lista-de-espera: ${e.message}` : "lista-de-espera: falha ao gravar");
+    // Configuração errada: mensagem nossa. Falha no banco: só o código técnico (SQLSTATE).
+    console.error(
+      e instanceof ConfiguracaoInvalida || e instanceof ErroAoGravar
+        ? `lista-de-espera: ${e.message}`
+        : "lista-de-espera: falha ao gravar",
+    );
     return erro(503, "indisponivel");
   }
 }

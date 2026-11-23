@@ -69,6 +69,11 @@ Não conferido: em que plano está a conta onde o site atual (vivilandia.vercel.
    e a consulta não mostra o plano. Preço do Pro: conferir na página de preços ao contratar.
 ```
 
+**Fase de testes (decisão de 23/11/2026, à tarde):** Vercel Hobby **aprovada só para testes fechados**, com as
+condições: proteção Vercel Authentication em **All Deployments** (endereço principal também fechado),
+`AMBIENTE_DE_TESTES=sim` (faixa visível e "não indexar"), nenhum dado real, nenhuma divulgação, banco
+Supabase Free separado (`vivilandia-testes`). Passos em `docs/configuracao/06-DEPLOY-DE-TESTES-VERCEL.md`.
+
 **Quem faz:** Rafael confere o plano da conta do site atual; Vivi aprova o custo do Pro; o novo
 repositório só é ligado à Vercel numa equipe Pro.
 

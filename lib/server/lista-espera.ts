@@ -26,6 +26,21 @@ export interface ListaEsperaStore {
 /** Erro de configuração: o servidor não deve aceitar inscrições assim. */
 export class ConfiguracaoInvalida extends Error {}
 
+/**
+ * Falha ao gravar no banco. Guarda só o código técnico do Postgres (SQLSTATE, 5 letras/números,
+ * ex.: 42501 = sem permissão, 42P01 = tabela não existe), que vai para o log e ajuda a resolver
+ * o problema (docs/configuracao/07-PROBLEMAS-COMUNS.md). Qualquer outro formato vira "desconhecido",
+ * para nunca carregar dado da pessoa.
+ */
+export class ErroAoGravar extends Error {
+  readonly sqlstate: string;
+  constructor(sqlstate: string | undefined) {
+    const limpo = sqlstate && /^[0-9A-Z]{5}$/.test(sqlstate) ? sqlstate : "desconhecido";
+    super(`lista_espera: falha ao gravar (código ${limpo})`);
+    this.sqlstate = limpo;
+  }
+}
+
 type Env = Record<string, string | undefined>;
 
 /** Produção de verdade = deploy de produção na Vercel. */
@@ -69,7 +84,7 @@ function criarStoreSupabase(url: string, chave: string): ListaEsperaStore {
       // 23505 = violação do índice único do e-mail: a pessoa já está na lista.
       if (error.code === "23505") return "existente";
       // Só o código do erro vai para o log; nunca os dados da pessoa.
-      throw new Error(`lista_espera: falha ao gravar (código ${error.code ?? "desconhecido"})`);
+      throw new ErroAoGravar(error.code);
     },
   };
 }

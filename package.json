@@ -10,6 +10,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "db:iniciar": "npx --yes supabase start",
+    "db:parar": "npx --yes supabase stop",
+    "db:status": "npx --yes supabase status",
+    "db:chaves": "npx --yes supabase status -o env",
+    "db:resetar": "npx --yes supabase db reset",
     "incidente:prazos": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/prazos-incidente.mts"
   },
   "dependencies": {

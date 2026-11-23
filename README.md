@@ -6,12 +6,21 @@ para famílias, escolas e crianças de 3 a 6 anos.
 As regras do projeto (produto, LGPD, segurança e testes) estão em [`CLAUDE.md`](./CLAUDE.md).
 As entregas e como aplicar cada uma estão em [`docs/entregas/LEIA-ME-ENTREGAS.md`](./docs/entregas/LEIA-ME-ENTREGAS.md).
 
-## Rodar no computador
+## Configurar e rodar
+
+**Comece por [`docs/configuracao/00-LEIA-ME.md`](./docs/configuracao/00-LEIA-ME.md)**: pré-requisitos, rodar no
+computador (com ou sem banco local), variáveis de ambiente, testes, deploy de testes na Vercel e problemas comuns.
+
+Modo rápido:
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000 (lista de espera em memória)
+cp .env.example .env.local   # deixe em branco para usar a memória
+npm run dev                  # http://localhost:3000
 ```
+
+Banco local (Supabase CLI + Docker): `npx --yes supabase init` (uma vez), `npm run db:iniciar` e
+`npm run db:chaves`; detalhes em [`docs/configuracao/03-BANCO-LOCAL.md`](./docs/configuracao/03-BANCO-LOCAL.md).
 
 ## Conferências
 

@@ -9,3 +9,7 @@ next-env.d.ts
 playwright-report
 test-results
 *.zip
+
+# Supabase CLI (banco local): arquivos temporários; o config.toml deve ir para o Git
+supabase/.temp
+supabase/.branches

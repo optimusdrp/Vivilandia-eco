@@ -54,6 +54,9 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Nenhum segredo, e-mail, código ou senha em logs, zips ou exemplos. Nenhum CNPJ real (use `makeCnpj` nos testes).
 - Produção nunca usa `LEADS_STORE`, `CONTA_LIMITE_POR_VISITANTE`, `CNPJ_LOOKUP=simulado` nem o provedor
   de pagamento "simulador".
+- Ambientes: computador (memória ou Supabase local via CLI), testes na Vercel Hobby protegida por login com
+  `AMBIENTE_DE_TESTES=sim` e Supabase Free só de testes (`vivilandia-testes`); produção só em Vercel Pro e Supabase pago.
+  Guia: `docs/configuracao/`. Toda variável nova entra em `.env.example` e em `docs/configuracao/04-VARIAVEIS-DE-AMBIENTE.md`.
 - Recurso de fora (biblioteca, serviço, imagem, som, fonte, dados, IA), grátis ou pago: seguir
   `docs/decisoes/RECURSOS-GRATUITOS.md` antes de adotar. Pacote com licença de condição precisa de motivo em
   `CONDICOES_ACEITAS` (lib/recursos/licencas.ts); a CSP só libera o próprio site (teste em tests/unit/recursos-gratuitos.test.ts).
