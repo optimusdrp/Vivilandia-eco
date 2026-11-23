@@ -12,6 +12,11 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 | 22/11/2026 | L46 (+ L07) | Landing definitiva: 5 experiências interativas, funcionalidades com selo de situação vindo dos dados e "Garanta seu acesso" | [APLICAR-L46.md](./APLICAR-L46.md) | `vivilandia-L46.zip` |
 | 22/11/2026 | L01.6 (correção) | Permissão explícita do servidor na tabela `lista_espera` (migração `20261122_lista_espera_grants.sql`), exigida pelo Supabase em projetos novos; teste das migrações | este índice | `vivilandia-Q12.zip` |
 | 23/11/2026 | Q12 | Plano de resposta a incidentes (checklist com papéis e prazos da ANPD), modelos de comunicação, simulado aplicado ao sistema de hoje, calculadora de prazos e teste que barra dado pessoal nos logs | [APLICAR-Q12.md](./APLICAR-Q12.md) | `vivilandia-Q12.zip` |
+| 23/11/2026 | RG39 | Política para adotar recursos gratuitos (checklist com papéis), avaliação do que o projeto já usa (Vercel Hobby e Supabase Free reprovados para produção), regra de licenças em código e teste de todos os pacotes e da CSP | [APLICAR-RG39.md](./APLICAR-RG39.md) | `vivilandia-RG39.zip` |
+
+## Decisões
+
+Recursos de fora (grátis ou pagos): `docs/decisoes/RECURSOS-GRATUITOS.md` e as avaliações em `docs/decisoes/recursos/`.
 
 ## Operação
 

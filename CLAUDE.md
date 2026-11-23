@@ -54,6 +54,10 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Nenhum segredo, e-mail, código ou senha em logs, zips ou exemplos. Nenhum CNPJ real (use `makeCnpj` nos testes).
 - Produção nunca usa `LEADS_STORE`, `CONTA_LIMITE_POR_VISITANTE`, `CNPJ_LOOKUP=simulado` nem o provedor
   de pagamento "simulador".
+- Recurso de fora (biblioteca, serviço, imagem, som, fonte, dados, IA), grátis ou pago: seguir
+  `docs/decisoes/RECURSOS-GRATUITOS.md` antes de adotar. Pacote com licença de condição precisa de motivo em
+  `CONDICOES_ACEITAS` (lib/recursos/licencas.ts); a CSP só libera o próprio site (teste em tests/unit/recursos-gratuitos.test.ts).
+  Produção nunca em Vercel Hobby nem Supabase Free.
 - Incidente de segurança (vazamento, invasão, chave exposta): seguir `docs/operacao/INCIDENTES.md`
   (prazos com `npm run incidente:prazos -- AAAA-MM-DD`). Logs sem dado pessoal nem objeto de erro inteiro
   (teste em tests/unit/logs-sem-dados-pessoais.test.ts).
