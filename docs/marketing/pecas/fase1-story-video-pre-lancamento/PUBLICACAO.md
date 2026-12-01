@@ -1,7 +1,8 @@
 # Story em vídeo · Fase 1: pré-lançamento da Vivilândia
 
 Arquivos desta pasta:
-- `vivilandia-story-pre-lancamento.mp4`: vídeo final, 1080 × 1920, 19 s, 30 quadros/s, H.264, sem música (faixa de áudio muda).
+- `vivilandia-story-pre-lancamento.mp4`: vídeo final, 1080 × 1920, 19 s, 30 quadros/s, H.264, com trilha original (música + efeitos), −14 LUFS.
+- `trilha.py`: gera a trilha original (marimba, baixo e chocalho em dó maior, 104 bpm) com os efeitos nos mesmos tempos da animação.
 - `capa.jpg`: quadro final, para conferir a chamada e o espaço da figurinha.
 - `modelo.html`: **fonte editável** (textos, cores e tempos de cada animação, comentados).
 - `ilustracoes.json`: as ilustrações da landing (broto, horta, pilares) já com as cores.
@@ -47,9 +48,15 @@ Arquivos desta pasta:
 | **Menção** | Não precisa | O próprio @profevivipretz já aparece no vídeo |
 | **Contagem regressiva** | **Não usar** | Só quando houver data de lançamento confirmada (L30). Sem data, seria pressa falsa |
 
-### Música
-O vídeo sai **sem música**. Se quiser trilha, escolha na **biblioteca de músicas do próprio Instagram** (figurinha
-Música), em volume baixo, sem letra dirigida a crianças. Não suba música de fora sem licença registrada.
+### Música e efeitos
+O vídeo já vem com **trilha original**, composta e sintetizada para esta peça (`trilha.py`): marimba, baixo e chocalho,
+mais efeitos sincronizados com a animação (a semente cai e faz "plop", o broto cresce, um toque por letra do nome,
+os cartões deslizando, um acorde no "PRÉ-LANÇAMENTO" e batidinhas no ritmo da seta). Não usa música nem amostra de
+terceiros, então não há direito autoral de outra pessoa.
+- **Sem voz:** de propósito. Uma voz sintética dizendo "criei a Vivilândia" pareceria ser a Vivi. Se ela quiser narrar,
+  grave a voz dela e misturamos com a trilha mais baixa.
+- Se preferir uma música da **biblioteca do Instagram**, abaixe o "som da câmera" a zero ao publicar, para não tocar as
+  duas juntas. Nunca suba música de fora sem licença registrada.
 
 ### Texto alternativo
 Os Stories não têm campo próprio de texto alternativo. Todo o texto importante está escrito na tela, com bom contraste
@@ -97,7 +104,7 @@ Horários mais ativos**.
 - [x] Nada importante nos 250 px de cima (a marca começa em 270 px) nem nos 340 px de baixo (o último texto termina perto de 1570 px).
 - [x] Espaço livre para a figurinha de link no fim.
 - [x] Texto na tela (funciona sem som).
-- [x] Música só da biblioteca do Instagram, se usar.
+- [x] Trilha original da própria Vivilândia (sem música de terceiros); voz não usada.
 - [x] Contraste: texto escuro no creme (13,9 : 1), títulos verde-escuros (9,6 : 1), terra no creme (5,1 : 1). Fontes de 40 px ou mais.
 - [x] Identidade: Fraunces e Nunito; terra, folha, broto, milho e creme.
 
@@ -117,3 +124,7 @@ Horários mais ativos**.
 3. Filme os quadros: `node docs/marketing/pecas/fase1-story-video-pre-lancamento/filmar.mjs "$PWD/docs/marketing/pecas/fase1-story-video-pre-lancamento/story.html" /tmp/quadros-story`
    (precisa do Playwright e do Chrome instalados; veja `docs/configuracao/05-TESTES-E-CONFERENCIAS.md`).
 4. Junte em vídeo: `ffmpeg -framerate 30 -i /tmp/quadros-story/%05d.jpg -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart story.mp4`.
+5. Gere a trilha (`python3 trilha.py trilha.wav`, precisa de numpy e scipy). Se mudou algum tempo da animação, mude o mesmo tempo
+   na seção "efeitos" de `trilha.py`.
+6. Ajuste o volume e junte: `ffmpeg -i trilha.wav -af loudnorm=I=-14:TP=-1.5 trilha-norm.wav` e
+   `ffmpeg -i story.mp4 -i trilha-norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4`.
