@@ -1,0 +1,114 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!--
+  Story 2 em vídeo · pré-lançamento ("Já dá para experimentar"), 1080 x 1920, 22 s, 30 quadros/s.
+  Fonte editável: textos, cores e tempos ficam aqui. render(t) desenha o segundo t; a tela do celular
+  recebe, a cada quadro, a gravação real da landing (gravar-celular.mjs) por window.tela(arquivo).
+  Áreas seguras: nada importante nos 250 px de cima e nos 340 px de baixo; no fim, 1230 a 1500 px ficam livres
+  para a figurinha de link.
+  __MARCA__ = ilustração da marca (components/public/Ilustracoes.tsx); __FONTES__ = node_modules/@fontsource-variable.
+-->
+<style>
+@font-face{font-family:"Fraunces";src:url("file://__FONTES__/fraunces/files/fraunces-latin-full-normal.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Nunito";src:url("file://__FONTES__/nunito/files/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000}
+:root{--terra:#b14a22;--folha:#2d6436;--folha-escura:#1f4a27;--broto:#8cbf4f;--milho:#f4b942;--creme:#fff8ec;--areia:#f6e7cc;--ceu:#d6ece6;--tinta:#2a2823}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--creme)}
+body{position:relative;font-family:Nunito,sans-serif;color:var(--tinta)}
+.a{position:absolute;will-change:transform,opacity}
+.titulo{font-family:Fraunces,serif;font-weight:600;color:var(--folha-escura);text-align:center;line-height:1.05}
+.texto{font-weight:700;text-align:center;line-height:1.3}
+.bolha{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:76px;box-shadow:0 12px 30px rgba(42,40,35,.12)}
+.ponto{width:20px;height:20px;border-radius:50%;background:var(--areia);transition:none}
+</style></head><body>
+<!-- Fundo: faixa de céu que cresce atrás do celular e folhas girando devagar -->
+<div class="a" id="ceu" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,var(--ceu),var(--creme) 70%)"></div>
+<div class="a" id="folha1" style="left:60px;top:1200px;font-size:110px">🌿</div>
+<div class="a" id="folha2" style="left:900px;top:700px;font-size:96px">🍃</div>
+
+<!-- Marca e selo no topo -->
+<div class="a" id="marca" style="left:0;top:262px;width:1080px;display:flex;justify-content:center;align-items:center;gap:18px">
+  <div style="width:96px;height:96px">__MARCA__</div>
+  <span style="font-family:Fraunces,serif;font-weight:600;font-size:62px;color:var(--folha-escura)">Vivilândia</span>
+  <span style="margin-left:10px;padding:10px 22px;border-radius:40px;background:var(--milho);font-weight:900;font-size:30px;letter-spacing:.06em">PRÉ-LANÇAMENTO</span>
+</div>
+
+<!-- Cena A: abertura -->
+<p class="a titulo" id="a1" style="left:60px;top:520px;width:960px;font-size:108px">Já dá para experimentar</p>
+<p class="a texto" id="a2" style="left:110px;top:800px;width:860px;font-size:54px;color:var(--terra)">5 experiências no site, para fazer com as crianças</p>
+<div class="a bolha" id="b0" style="left:75px;top:1040px">🌱</div>
+<div class="a bolha" id="b1" style="left:265px;top:1040px">🪴</div>
+<div class="a bolha" id="b2" style="left:455px;top:1040px">🥗</div>
+<div class="a bolha" id="b3" style="left:645px;top:1040px">🏡</div>
+<div class="a bolha" id="b4" style="left:835px;top:1040px">🌤️</div>
+
+<!-- Cena B: celular com a landing de verdade -->
+<div class="a" id="rotulo" style="left:90px;top:400px;width:900px;display:flex;justify-content:center;align-items:center;gap:20px">
+  <span id="num" style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--terra);color:#fff;font-weight:900;font-size:44px">1</span>
+  <span id="nome" style="font-family:Fraunces,serif;font-weight:600;font-size:58px;color:var(--folha-escura)">Jogo da semente ao prato</span>
+</div>
+<div class="a" id="celular" style="left:280px;top:520px;width:520px;height:925px;border-radius:64px;background:#1d1b19;padding:20px;box-shadow:0 30px 80px rgba(42,40,35,.28)">
+  <img id="tela" alt="" style="display:block;width:480px;height:853px;border-radius:46px;background:#fff8ec">
+</div>
+<div class="a" id="pontos" style="left:0;top:1490px;width:1080px;display:flex;justify-content:center;gap:22px">
+  <span class="ponto" id="d0"></span><span class="ponto" id="d1"></span><span class="ponto" id="d2"></span><span class="ponto" id="d3"></span><span class="ponto" id="d4"></span>
+</div>
+
+<!-- Cena C: chamada -->
+<p class="a titulo" id="c1" style="left:70px;top:470px;width:940px;font-size:92px">Tudo isso já está no site, antes do lançamento</p>
+<p class="a texto" id="c2" style="left:90px;top:800px;width:900px;font-size:52px">Mães, pais e escolas: experimentem com as crianças e garantam seu acesso</p>
+<div class="a" id="seta" style="left:490px;top:1050px;width:100px;height:150px">
+  <svg viewBox="0 0 100 150" width="100" height="150" aria-hidden="true"><path d="M50 8v112M14 88l36 40 36-40" fill="none" stroke="#b14a22" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="a texto" id="arroba" style="left:0;top:1520px;width:1080px;font-size:42px;color:#57524a">@profevivipretz</p>
+
+<script>
+const cl = (x) => Math.max(0, Math.min(1, x));
+const pr = (t, a, d) => cl((t - a) / d);
+const saida = (x) => 1 - Math.pow(1 - x, 3);
+const mola = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const vis = (t, a1, a2, s1 = 1e9, s2 = 1e9) => Math.min(pr(t, a1, a2 - a1), 1 - pr(t, s1, s2 - s1));
+const el = (id) => document.getElementById(id);
+function poe(id, o = 1, x = 0, y = 0, s = 1, r = 0) {
+  const e = el(id); e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+}
+// Tempos (iguais ao roteiro.json da gravação): o celular começa em 3,2 s e cada experiência dura 43/15 s.
+const INICIO = 3.2, PASSO = 43 / 15, FIM_CELULAR = INICIO + 5 * PASSO; // ~17,53 s
+const NOMES = ["Jogo da semente ao prato", "Horta virtual", "Receita sem fogo", "Que horta cabe na sua casa?", "O que plantar agora"];
+/** Troca a imagem da tela do celular e espera ela carregar. */
+window.tela = (arquivo) => { const i = el("tela"); if (i.dataset.arq === arquivo) return Promise.resolve(); i.dataset.arq = arquivo; i.src = "file://" + arquivo; return i.decode().catch(() => {}); };
+
+window.render = function (t) {
+  poe("ceu", 1, 0, 0, 1);
+  poe("folha1", .9, Math.sin(t * .8) * 14, Math.cos(t * .6) * 10, 1, Math.sin(t * .9) * 12);
+  // a folha da direita só entra depois da abertura, para não encostar no subtítulo
+  poe("folha2", .9 * pr(t, 3.0, .5), Math.cos(t * .7) * 12, Math.sin(t * .8) * 10, 1, Math.cos(t * .8) * 14);
+  poe("marca", vis(t, .1, .5, 21.6, 22), 0, (1 - saida(pr(t, .1, .5))) * -30);
+
+  // A · 0 a 3 s
+  poe("a1", vis(t, .3, .8, 2.7, 3.1), 0, (1 - saida(pr(t, .3, .6))) * 50);
+  poe("a2", vis(t, .8, 1.3, 2.7, 3.1), 0, (1 - saida(pr(t, .8, .6))) * 30);
+  for (let i = 0; i < 5; i++) poe("b" + i, vis(t, 1.2 + i * .14, 1.3 + i * .14, 2.7, 3.1), 0, Math.sin(t * 3 + i) * 6, Math.max(.001, mola(pr(t, 1.2 + i * .14, .45))));
+
+  // B · celular (3,2 a ~17,5 s)
+  const k = Math.min(4, Math.max(0, Math.floor((t - INICIO) / PASSO)));
+  const entra = pr(t, 2.9, .6), sai = pr(t, FIM_CELULAR, .5);
+  poe("celular", vis(t, 2.9, 3.1, FIM_CELULAR, FIM_CELULAR + .5), 0, (1 - saida(entra)) * 900 + saida(sai) * 80, 1 - .08 * sai);
+  // rótulo troca a cada experiência, com um pulo
+  const dentro = pr(t, INICIO + k * PASSO, .35);
+  el("num").textContent = String(k + 1);
+  el("nome").textContent = NOMES[k];
+  poe("rotulo", vis(t, 3.0, 3.3, FIM_CELULAR, FIM_CELULAR + .4), 0, (1 - saida(dentro)) * 24, .9 + .1 * mola(dentro));
+  poe("pontos", vis(t, 3.2, 3.5, FIM_CELULAR, FIM_CELULAR + .4));
+  for (let i = 0; i < 5; i++) {
+    const d = el("d" + i);
+    d.style.background = i < k ? "var(--broto)" : i === k ? "var(--terra)" : "var(--areia)";
+    d.style.transform = `scale(${i === k ? 1.35 : 1})`;
+  }
+
+  // C · chamada (17,9 a 22 s)
+  poe("c1", vis(t, 17.9, 18.4, 21.6, 22), 0, (1 - saida(pr(t, 17.9, .5))) * 40);
+  poe("c2", vis(t, 18.5, 19.0, 21.6, 22), 0, (1 - saida(pr(t, 18.5, .5))) * 30);
+  poe("seta", vis(t, 19.2, 19.5, 21.6, 22), 0, Math.abs(Math.sin((t - 19.2) * 4)) * 26);
+  poe("arroba", vis(t, .1, .5, 21.6, 22));
+};
+window.render(0);
+</script></body></html>
