@@ -1,0 +1,122 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!--
+  Story 3 em vídeo · pré-lançamento ("Como funciona o acesso"), 1080 x 1920, 24 s, 30 quadros/s.
+  Textos iguais aos da landing (COMO_FUNCIONA e COMPROMISSOS em app/(public)/page.tsx).
+  render(t) desenha o segundo t. Áreas seguras: nada importante nos 250 px de cima e nos 340 px de baixo;
+  no fim, 1230 a 1500 px ficam livres para a figurinha de link.
+  __MARCA__ e __CENA__ = ilustrações da landing; __FONTES__ = node_modules/@fontsource-variable.
+-->
+<style>
+@font-face{font-family:"Fraunces";src:url("file://__FONTES__/fraunces/files/fraunces-latin-full-normal.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Nunito";src:url("file://__FONTES__/nunito/files/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000}
+:root{--terra:#b14a22;--folha:#2d6436;--folha-escura:#1f4a27;--broto:#8cbf4f;--milho:#f4b942;--creme:#fff8ec;--areia:#f6e7cc;--ceu:#d6ece6;--tinta:#2a2823}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--creme)}
+body{position:relative;font-family:Nunito,sans-serif;color:var(--tinta)}
+.a{position:absolute;will-change:transform,opacity}
+.titulo{font-family:Fraunces,serif;font-weight:600;color:var(--folha-escura);text-align:center;line-height:1.05}
+.texto{font-weight:700;text-align:center;line-height:1.3}
+.passo{left:250px;width:760px;display:flex;flex-direction:column;gap:6px}
+.passo b{font-family:Fraunces,serif;font-weight:600;font-size:60px;color:var(--folha-escura);line-height:1.05}
+.passo span{font-size:42px;font-weight:700;color:#57524a;line-height:1.25}
+.num{left:90px;width:120px;height:120px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:64px;box-shadow:0 10px 24px rgba(177,74,34,.3)}
+.selo{width:440px;height:300px;border-radius:44px;background:#fff;border:4px solid var(--areia);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;box-shadow:0 12px 30px rgba(42,40,35,.08)}
+.selo i{font-style:normal;font-size:84px;line-height:1}
+.selo b{font-size:44px;font-weight:800;color:var(--folha-escura);line-height:1.15}
+.folha{width:54px;height:30px;border-radius:30px 0;background:var(--broto)}
+</style></head><body>
+<!-- Fundo -->
+<div class="a" id="mancha1" style="left:-200px;top:-200px;width:640px;height:640px;border-radius:50%;background:var(--areia)"></div>
+<div class="a" id="mancha2" style="left:700px;top:1500px;width:560px;height:560px;border-radius:50%;background:var(--ceu)"></div>
+
+<!-- Marca e selo no topo -->
+<div class="a" id="marca" style="left:0;top:262px;width:1080px;display:flex;justify-content:center;align-items:center;gap:18px">
+  <div style="width:96px;height:96px">__MARCA__</div>
+  <span style="font-family:Fraunces,serif;font-weight:600;font-size:62px;color:var(--folha-escura)">Vivilândia</span>
+  <span style="margin-left:10px;padding:10px 22px;border-radius:40px;background:var(--milho);font-weight:900;font-size:30px;letter-spacing:.06em">PRÉ-LANÇAMENTO</span>
+</div>
+
+<!-- Cena A: título -->
+<p class="a titulo" id="a1" style="left:60px;top:560px;width:960px;font-size:118px">Como funciona o acesso</p>
+<p class="a texto" id="a2" style="left:110px;top:850px;width:860px;font-size:54px;color:var(--terra)">Três passos. Cadastrar-se não gera nenhuma cobrança.</p>
+
+<!-- Cena B: os 3 passos ligados por um ramo que cresce -->
+<p class="a titulo" id="b0" style="left:60px;top:420px;width:960px;font-size:72px">Como funciona o acesso</p>
+<div class="a" id="ramo" style="left:146px;top:620px;width:8px;height:760px;border-radius:8px;background:var(--folha);transform-origin:50% 0"></div>
+<div class="a folha" id="f1" style="left:156px;top:840px;transform-origin:0 50%"></div>
+<div class="a folha" id="f2" style="left:92px;top:1090px;transform:scaleX(-1);transform-origin:100% 50%"></div>
+<div class="a num" id="n1" style="top:580px">1</div>
+<div class="a passo" id="p1" style="top:572px"><b>Garanta seu acesso</b><span>Nome e e-mail, e se é família, escola ou professor(a). Menos de um minuto.</span></div>
+<div class="a num" id="n2" style="top:900px">2</div>
+<div class="a passo" id="p2" style="top:892px"><b>Receba o convite</b><span>Por e-mail, com os planos para famílias e escolas.</span></div>
+<div class="a num" id="n3" style="top:1200px">3</div>
+<div class="a passo" id="p3" style="top:1192px"><b>Comece com a mão na terra</b><span>Plantar, colher e cozinhar, no ritmo de cada família e turma.</span></div>
+
+<!-- Cena C: compromissos -->
+<p class="a titulo" id="c0" style="left:60px;top:420px;width:960px;font-size:76px">Feita com cuidado, do começo ao fim</p>
+<div class="a selo" id="s1" style="left:80px;top:640px"><i>🚫</i><b>Nada de propaganda para crianças</b></div>
+<div class="a selo" id="s2" style="left:560px;top:640px"><i>🔒</i><b>O mínimo de dados</b></div>
+<div class="a selo" id="s3" style="left:80px;top:980px"><i>🤝</i><b>Conteúdo revisado por pessoas</b></div>
+<div class="a selo" id="s4" style="left:560px;top:980px"><i>🛡️</i><b>Sem rastreamento</b></div>
+
+<!-- Cena D: convite final -->
+<div class="a" id="cena" style="left:280px;top:410px;width:520px;height:420px;transform-origin:50% 100%">__CENA__</div>
+<p class="a titulo" id="d1" style="left:60px;top:875px;width:960px;font-size:96px">Vamos plantar juntos?</p>
+<p class="a texto" id="d2" style="left:90px;top:990px;width:900px;font-size:52px">Mães, pais e escolas:<br>garantam seu acesso</p>
+<div class="a" id="seta" style="left:490px;top:1128px;width:100px;height:110px">
+  <svg viewBox="0 0 100 110" width="100" height="110" aria-hidden="true"><path d="M50 8v80M18 60l32 34 32-34" fill="none" stroke="#b14a22" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="a texto" id="assina" style="left:0;top:1500px;width:1080px;font-size:42px;color:#57524a">Prof.ª Dra. Vivi Pretz · @profevivipretz</p>
+
+<script>
+const cl = (x) => Math.max(0, Math.min(1, x));
+const pr = (t, a, d) => cl((t - a) / d);
+const saida = (x) => 1 - Math.pow(1 - x, 3);
+const mola = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const vis = (t, a1, a2, s1 = 1e9, s2 = 1e9) => Math.min(pr(t, a1, a2 - a1), 1 - pr(t, s1, s2 - s1));
+const el = (id) => document.getElementById(id);
+function poe(id, o = 1, x = 0, y = 0, s = 1, r = 0, extra = "") {
+  const e = el(id); e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg) ${extra}`;
+}
+
+window.render = function (t) {
+  poe("mancha1", 1, Math.sin(t * .4) * 18, Math.cos(t * .5) * 14);
+  poe("mancha2", 1, Math.cos(t * .45) * 16, Math.sin(t * .4) * 18);
+  poe("marca", vis(t, .1, .5, 23.6, 24), 0, (1 - saida(pr(t, .1, .5))) * -30);
+
+  // A · 0 a 3,6 s
+  poe("a1", vis(t, .3, .9, 3.2, 3.6), 0, (1 - saida(pr(t, .3, .7))) * 60, .92 + .08 * saida(pr(t, .3, .7)));
+  poe("a2", vis(t, 1.1, 1.6, 3.2, 3.6), 0, (1 - saida(pr(t, 1.1, .6))) * 30);
+
+  // B · passos (3,7 a 11,6 s): o ramo cresce de cima para baixo e acende cada passo
+  const SAI_B = 11.2;
+  poe("b0", vis(t, 3.7, 4.1, SAI_B, SAI_B + .4), 0, (1 - saida(pr(t, 3.7, .5))) * 20);
+  const ramo = saida(pr(t, 4.2, 5.2));
+  poe("ramo", vis(t, 4.2, 4.3, SAI_B, SAI_B + .4), 0, 0, 1, 0, `scaleY(${Math.max(.001, ramo)})`);
+  [["f1", 6.3], ["f2", 8.3]].forEach(([id, a]) => {
+    const k = pr(t, a, .5);
+    const e = el(id); e.style.opacity = vis(t, a, a + .1, SAI_B, SAI_B + .4);
+    e.style.transform = (id === "f2" ? "scaleX(-1) " : "") + `scale(${Math.max(.001, mola(k))}) rotate(${Math.sin(t * 2 + (id === "f2" ? 1 : 0)) * 6}deg)`;
+  });
+  [["n1", "p1", 4.3], ["n2", "p2", 6.6], ["n3", "p3", 8.9]].forEach(([n, p, a]) => {
+    poe(n, vis(t, a, a + .15, SAI_B, SAI_B + .4), 0, 0, Math.max(.001, mola(pr(t, a, .5))));
+    poe(p, vis(t, a + .25, a + .7, SAI_B, SAI_B + .4), (1 - saida(pr(t, a + .25, .5))) * 80, 0);
+  });
+
+  // C · compromissos (11,8 a 18,2 s): selos "carimbados" um a um
+  const SAI_C = 17.8;
+  poe("c0", vis(t, 11.8, 12.3, SAI_C, SAI_C + .4), 0, (1 - saida(pr(t, 11.8, .5))) * 20);
+  [["s1", 12.6], ["s2", 13.5], ["s3", 14.4], ["s4", 15.3]].forEach(([id, a], i) => {
+    const k = pr(t, a, .45);
+    poe(id, vis(t, a, a + .1, SAI_C, SAI_C + .4), 0, 0, 1.25 - .25 * mola(k), (1 - saida(k)) * (i % 2 ? 8 : -8));
+  });
+
+  // D · convite (18,3 a 24 s)
+  const h = pr(t, 18.3, .9);
+  poe("cena", vis(t, 18.3, 18.6, 23.6, 24), 0, (1 - saida(h)) * 100, .85 + .15 * mola(h));
+  poe("d1", vis(t, 19.0, 19.5, 23.6, 24), 0, (1 - saida(pr(t, 19.0, .5))) * 40);
+  poe("d2", vis(t, 19.6, 20.1, 23.6, 24), 0, (1 - saida(pr(t, 19.6, .5))) * 30);
+  poe("seta", vis(t, 20.4, 20.7, 23.6, 24), 0, Math.abs(Math.sin((t - 20.4) * 4)) * 14);
+  poe("assina", vis(t, .1, .5, 23.6, 24));
+};
+window.render(0);
+</script></body></html>

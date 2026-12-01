@@ -21,7 +21,7 @@ Arquivos desta pasta:
 ### A série de 3 vídeos
 1. **Anúncio** (`fase1-story-video-pre-lancamento`): "Algo está brotando", o nome, os pilares e a chamada.
 2. **Experimente agora** (este): as 5 experiências da landing funcionando num celular.
-3. **Como funciona o acesso** (a fazer): os 3 passos do acesso e os compromissos de cuidado, com a chamada final.
+3. **Como funciona o acesso** (`fase1-story-video-3-acesso`): os 3 passos do acesso e os compromissos de cuidado, com a chamada final.
 
 ## 2. Roteiro (22 s)
 | Tempo | O que aparece |
