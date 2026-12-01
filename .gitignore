@@ -13,3 +13,4 @@ test-results
 # Supabase CLI (banco local): arquivos temporários; o config.toml deve ir para o Git
 supabase/.temp
 supabase/.branches
+docs/marketing/pecas/fase1-story-video-pre-lancamento/story.html

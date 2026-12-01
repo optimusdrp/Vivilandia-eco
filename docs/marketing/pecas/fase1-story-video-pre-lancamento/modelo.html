@@ -1,0 +1,133 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!--
+  Story em vídeo · pré-lançamento da Vivilândia (1080 x 1920, 19 s, 30 quadros/s).
+  Fonte editável: textos, cores e tempos ficam aqui. A função render(t) desenha o quadro do segundo t;
+  o script story.mjs chama render() 30 vezes por segundo e tira uma foto de cada quadro.
+  Áreas seguras do Instagram: nada importante nos 250 px de cima e nos 340 px de baixo.
+  No fim, o espaço entre 1230 e 1500 px fica livre para a figurinha de link.
+  __MARCA__, __CENA__, __PLANTAR__, __COLHER__, __COZINHAR__ = ilustrações da landing (components/public/Ilustracoes.tsx).
+  __FONTES__ = pasta das fontes Fraunces e Nunito (node_modules/@fontsource-variable).
+-->
+<style>
+@font-face{font-family:"Fraunces";src:url("file://__FONTES__/fraunces/files/fraunces-latin-full-normal.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Nunito";src:url("file://__FONTES__/nunito/files/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000}
+:root{--terra:#b14a22;--folha:#2d6436;--folha-escura:#1f4a27;--broto:#8cbf4f;--milho:#f4b942;--creme:#fff8ec;--areia:#f6e7cc;--ceu:#d6ece6;--tinta:#2a2823}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--creme)}
+body{position:relative;font-family:Nunito,sans-serif;color:var(--tinta)}
+.a{position:absolute;will-change:transform,opacity}
+.titulo{font-family:Fraunces,serif;font-weight:600;color:var(--folha-escura);text-align:center;line-height:1.05}
+.texto{font-weight:700;text-align:center;line-height:1.3}
+.card{left:110px;width:860px;height:200px;border-radius:44px;background:#fff;display:flex;align-items:center;gap:34px;padding:0 40px;box-shadow:0 14px 40px rgba(42,40,35,.10)}
+.card .ic{width:140px;height:140px;flex:none}
+.card b{font-family:Fraunces,serif;font-weight:600;font-size:66px;color:var(--folha-escura);display:block;line-height:1}
+.card span{font-size:40px;font-weight:700;color:#57524a}
+.ponto{width:22px;height:22px;border-radius:50%;background:var(--broto);opacity:.35}
+</style></head><body>
+<!-- Fundo vivo: manchas de cor e sementinhas flutuando -->
+<div class="a" id="mancha1" style="left:640px;top:-160px;width:620px;height:620px;border-radius:50%;background:var(--ceu)"></div>
+<div class="a" id="mancha2" style="left:-220px;top:1380px;width:640px;height:640px;border-radius:50%;background:var(--areia)"></div>
+<div class="a ponto" id="p0"></div><div class="a ponto" id="p1"></div><div class="a ponto" id="p2"></div><div class="a ponto" id="p3"></div><div class="a ponto" id="p4"></div>
+<div class="a ponto" id="p5"></div><div class="a ponto" id="p6"></div><div class="a ponto" id="p7"></div><div class="a ponto" id="p8"></div><div class="a ponto" id="p9"></div>
+
+<!-- Cena A: a semente cai e brota -->
+<div class="a" id="chao" style="left:240px;top:1180px;width:600px;height:180px;border-radius:300px 300px 40px 40px;background:#8a5a33"></div>
+<div class="a" id="semente" style="left:516px;top:0;width:48px;height:64px;border-radius:50% 50% 46% 46%;background:#6b4423"></div>
+<div class="a" id="broto" style="left:340px;top:820px;width:400px;height:400px;transform-origin:50% 100%">__MARCA__</div>
+<p class="a titulo" id="t1" style="left:80px;top:470px;width:920px;font-size:84px">Algo está brotando…</p>
+
+<!-- Cena B: o nome, letra a letra -->
+<p class="a titulo" id="titulo" style="left:0;top:540px;width:1080px;font-size:156px"><span class="l">V</span><span class="l">i</span><span class="l">v</span><span class="l">i</span><span class="l">l</span><span class="l">â</span><span class="l">n</span><span class="l">d</span><span class="l">i</span><span class="l">a</span></p>
+<p class="a texto" id="sub" style="left:120px;top:770px;width:840px;font-size:52px;color:var(--terra)">Educação ambiental e culinária para a infância</p>
+
+<!-- Marca fixa no topo (cenas C a E) -->
+<div class="a" id="marca" style="left:0;top:270px;width:1080px;display:flex;justify-content:center;align-items:center;gap:22px">
+  <div style="width:120px;height:120px">__MARCA__</div>
+  <span style="font-family:Fraunces,serif;font-weight:600;font-size:72px;color:var(--folha-escura)">Vivilândia</span>
+</div>
+
+<!-- Cena C: os três pilares -->
+<p class="a titulo" id="c1" style="left:60px;top:470px;width:960px;font-size:80px">Plantar, colher e cozinhar</p>
+<p class="a texto" id="c2" style="left:60px;top:575px;width:960px;font-size:54px;color:var(--terra)">com as crianças</p>
+<div class="a card" id="k1" style="top:720px"><div class="ic">__PLANTAR__</div><div><b>Plantar</b><span>a horta começa num copinho</span></div></div>
+<div class="a card" id="k2" style="top:950px"><div class="ic">__COLHER__</div><div><b>Colher</b><span>as cores e os sabores da feira</span></div></div>
+<div class="a card" id="k3" style="top:1180px"><div class="ic">__COZINHAR__</div><div><b>Cozinhar</b><span>receitas sem fogo, juntos</span></div></div>
+
+<!-- Cena D: a horta e a voz da Vivi -->
+<div class="a" id="cena" style="left:160px;top:470px;width:760px;height:614px;transform-origin:50% 100%">__CENA__</div>
+<p class="a texto" id="d1" style="left:90px;top:1120px;width:900px;font-size:50px">“Criei a Vivilândia para famílias e escolas com crianças de 3 a 6 anos.”</p>
+<p class="a texto" id="d2" style="left:90px;top:1340px;width:900px;font-size:46px;color:var(--terra)">Prof.ª Dra. Vivi Pretz</p>
+
+<!-- Cena E: pré-lançamento e chamada -->
+<div class="a" id="selo" style="left:200px;top:470px;width:680px;height:104px;border-radius:60px;background:var(--milho);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:50px;letter-spacing:.08em;color:var(--tinta)">PRÉ-LANÇAMENTO</div>
+<p class="a titulo" id="e1" style="left:70px;top:630px;width:940px;font-size:94px">A lista de acesso está aberta</p>
+<p class="a texto" id="e2" style="left:90px;top:880px;width:900px;font-size:54px">Mães, pais e escolas: garantam seu acesso</p>
+<div class="a" id="seta" style="left:490px;top:1040px;width:100px;height:150px">
+  <svg viewBox="0 0 100 150" width="100" height="150" aria-hidden="true"><path d="M50 8v112M14 88l36 40 36-40" fill="none" stroke="#b14a22" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="a texto" id="e3" style="left:0;top:1520px;width:1080px;font-size:42px;color:#57524a">@profevivipretz</p>
+
+<script>
+// ---------- utilidades de animação ----------
+const cl = (x) => Math.max(0, Math.min(1, x));
+const pr = (t, a, d) => cl((t - a) / d);                 // progresso de 0 a 1 entre a e a+d
+const saida = (x) => 1 - Math.pow(1 - x, 3);             // desacelera no fim
+const mola = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }; // passa um pouco e volta
+/** Opacidade: aparece entre a1..a2 e some entre s1..s2. */
+const vis = (t, a1, a2, s1 = 1e9, s2 = 1e9) => Math.min(pr(t, a1, a2 - a1), 1 - pr(t, s1, s2 - s1));
+const el = (id) => document.getElementById(id);
+function poe(id, o = 1, x = 0, y = 0, s = 1, r = 0) {
+  const e = el(id); e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+}
+// Sementinhas do fundo: posições fixas, subida lenta e balanço.
+const P = [...Array(10)].map((_, i) => [80 + (i * 97) % 920, 300 + (i * 173) % 1200, 0.6 + (i % 4) * 0.25]);
+
+window.render = function (t) {
+  // Fundo
+  poe("mancha1", 1, Math.sin(t * .5) * 20, Math.cos(t * .4) * 16);
+  poe("mancha2", 1, Math.cos(t * .45) * 18, Math.sin(t * .5) * 14);
+  P.forEach(([x, y, v], i) => poe("p" + i, .9, x + Math.sin(t * v + i) * 24, y - ((t * 22 * v) % 260)));
+
+  // A · semente cai (0 a 0,9 s), quica e o broto cresce (0,95 a 1,8 s); some entre 3,0 e 3,5 s
+  const q = pr(t, 0, .9);
+  poe("semente", vis(t, 0, .05, 1.0, 1.2), 0, 260 + saida(q) * 880 - Math.sin(pr(t, .9, .25) * Math.PI) * 30);
+  poe("chao", vis(t, 0, .4, 2.8, 3.2), 0, (1 - saida(pr(t, 0, .6))) * 120);
+  const g = pr(t, .95, .85);
+  poe("broto", vis(t, .95, 1.05, 3.0, 3.5), 0, 0, Math.max(.001, mola(g)) * (1 + .04 * Math.sin(t * 3)), Math.sin(t * 2.2) * 3 * g);
+  poe("t1", vis(t, 1.3, 1.9, 2.8, 3.2), 0, (1 - saida(pr(t, 1.3, .6))) * 40);
+
+  // B · nome letra a letra (3,3 a 4,3 s) e subtítulo; somem em 6,0 s
+  document.querySelectorAll("#titulo .l").forEach((l, i) => {
+    const k = pr(t, 3.3 + i * .08, .5);
+    l.style.display = "inline-block";
+    l.style.opacity = cl(k * 2) * (1 - pr(t, 6.0, .4));
+    l.style.transform = `translateY(${(1 - mola(k)) * 90}px)`;
+  });
+  poe("titulo", 1);
+  poe("sub", vis(t, 4.3, 4.9, 6.0, 6.4), 0, (1 - saida(pr(t, 4.3, .6))) * 30);
+
+  // Marca no topo a partir da cena C
+  poe("marca", vis(t, 6.3, 6.8, 18.6, 19), 0, (1 - saida(pr(t, 6.3, .5))) * -30);
+
+  // C · pilares (6,5 a 11 s), cartões entram alternando os lados
+  poe("c1", vis(t, 6.5, 7.0, 10.6, 11), 0, (1 - saida(pr(t, 6.5, .5))) * 30);
+  poe("c2", vis(t, 6.8, 7.3, 10.6, 11), 0, (1 - saida(pr(t, 6.8, .5))) * 30);
+  [["k1", 7.4, -1], ["k2", 8.1, 1], ["k3", 8.8, -1]].forEach(([id, a, lado]) => {
+    const k = pr(t, a, .6);
+    poe(id, vis(t, a, a + .2, 10.6, 11), (1 - mola(k)) * 700 * lado, 0, 1, (1 - saida(k)) * 4 * lado);
+  });
+
+  // D · horta e a frase da Vivi (11 a 14,8 s)
+  const h = pr(t, 11.1, .9);
+  poe("cena", vis(t, 11.1, 11.4, 14.4, 14.8), 0, (1 - saida(h)) * 120, .85 + .15 * mola(h));
+  poe("d1", vis(t, 11.9, 12.5, 14.4, 14.8), 0, (1 - saida(pr(t, 11.9, .6))) * 30);
+  poe("d2", vis(t, 12.7, 13.2, 14.4, 14.8), 0, (1 - saida(pr(t, 12.7, .5))) * 20);
+
+  // E · pré-lançamento e chamada (14,9 a 19 s); a seta balança apontando para a figurinha de link
+  poe("selo", vis(t, 14.9, 15.2, 18.6, 19), 0, 0, mola(pr(t, 14.9, .5)) * (1 + .04 * Math.sin(t * 5) * pr(t, 15.5, .3)));
+  poe("e1", vis(t, 15.4, 15.9, 18.6, 19), 0, (1 - saida(pr(t, 15.4, .5))) * 40);
+  poe("e2", vis(t, 16.0, 16.5, 18.6, 19), 0, (1 - saida(pr(t, 16.0, .5))) * 30);
+  poe("seta", vis(t, 16.6, 16.9, 18.6, 19), 0, Math.abs(Math.sin((t - 16.6) * 4)) * 26);
+  poe("e3", vis(t, 6.3, 6.8, 18.6, 19));
+};
+window.render(0);
+</script></body></html>
