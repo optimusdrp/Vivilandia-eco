@@ -43,6 +43,9 @@ Variáveis só dos testes automáticos (no terminal, nunca na Vercel): `PW_CHROM
 Nada a buscar: use `demo-vivilandia` e `127.0.0.1:8080` ([guia 03](./03-BANCO-LOCAL.md)).
 
 ### Firebase na nuvem (conta de serviço)
+> Passo a passo completo, com a conta só com a permissão do banco: [guia 09](./09-CHAVE-DO-FIREBASE.md).
+> O resumo abaixo usa a conta padrão do Firebase, que serve para testes.
+
 1. Em console.firebase.google.com, abra o projeto (`vivilandia-testes` nos testes; o de produção depois).
 2. Clique na engrenagem → **Configurações do projeto** → aba **Contas de serviço**.
 3. Em *SDK Admin do Firebase*, clique em **Gerar nova chave privada** → **Gerar chave**. Baixa um arquivo `.json`.

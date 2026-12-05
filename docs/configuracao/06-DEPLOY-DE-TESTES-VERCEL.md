@@ -40,7 +40,7 @@ acesso ao projeto**, com a faixa "Ambiente de testes" e gravando num Firebase s�
    Pelo terminal, o mesmo: `npx --yes firebase-tools@14 login` e
    `npx --yes firebase-tools@14 deploy --only firestore --project vivilandia-testes`.
 4. Gere a conta de serviço e copie as três variáveis como explicado no
-   [guia 04](./04-VARIAVEIS-DE-AMBIENTE.md#firebase-na-nuvem-conta-de-serviço). Apague o `.json` depois.
+   [guia 09](./09-CHAVE-DO-FIREBASE.md) (ou o resumo do [guia 04](./04-VARIAVEIS-DE-AMBIENTE.md#firebase-na-nuvem-conta-de-serviço)). Apague o `.json` depois.
 
 > Plano Spark: cota grátis diária (leituras, gravações e 1 GiB guardado) e **sem backup agendado**.
 > Para testes tudo bem; se a cota do dia acabar, as gravações voltam no dia seguinte.

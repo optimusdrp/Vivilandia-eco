@@ -27,6 +27,7 @@ banco de dados local) e como publicar a **versão de testes na Vercel grátis**.
 6. [06-DEPLOY-DE-TESTES-VERCEL.md](./06-DEPLOY-DE-TESTES-VERCEL.md): GitHub, Firebase de testes e Vercel grátis
 7. [07-PROBLEMAS-COMUNS.md](./07-PROBLEMAS-COMUNS.md): erros conhecidos e como resolver
 8. [08-CUIDADOS-E-PROXIMA-FASE.md](./08-CUIDADOS-E-PROXIMA-FASE.md): o que nunca fazer e o que muda antes de abrir ao público
+9. [09-CHAVE-DO-FIREBASE.md](./09-CHAVE-DO-FIREBASE.md): como obter no Google Cloud a chave do servidor para o Firestore (e o que fazer com a do Gemini)
 
 ## Quem faz o quê
 
