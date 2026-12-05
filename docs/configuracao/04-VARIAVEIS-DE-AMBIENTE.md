@@ -5,19 +5,33 @@ As variáveis ficam **fora do código**:
 - na Vercel, em *Project → Settings → Environment Variables*.
 
 **Nenhuma variável do projeto tem o prefixo `NEXT_PUBLIC_`.** Esse prefixo manda o valor para o
-navegador de qualquer visitante. Se alguém sugerir `NEXT_PUBLIC_SUPABASE_...`, a resposta é não.
+navegador de qualquer visitante. O Firebase costuma sugerir uma "configuração web" com `apiKey` e
+`NEXT_PUBLIC_FIREBASE_...`: **não usamos**. O navegador não fala com o Firebase; só o servidor.
+
+## Quais são obrigatórias
+
+| Onde | Obrigatórias |
+|---|---|
+| Computador, modo rápido | nenhuma (a lista de espera fica na memória) |
+| Computador com banco local | `FIREBASE_PROJECT_ID=demo-vivilandia` e `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080` |
+| Vercel (testes) | `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` e `AMBIENTE_DE_TESTES=sim` |
+| Vercel (produção, no futuro) | as três do Firebase, do projeto de produção; **sem** `AMBIENTE_DE_TESTES` |
+
+Na produção da Vercel, sem as três do Firebase o servidor recusa as inscrições (em vez de perdê-las).
 
 ## Tabela completa (hoje)
 
-| Variável | Para quê | Computador (modo rápido) | Computador (banco local) | Vercel (testes) | É segredo? |
-|---|---|---|---|---|---|
-| `SUPABASE_URL` | endereço do banco | vazio | `http://127.0.0.1:54321` | Project URL do Supabase de testes | não, mas não divulgar |
-| `SUPABASE_SERVICE_ROLE_KEY` | chave do servidor para gravar no banco | vazio | `SERVICE_ROLE_KEY` de `npm run db:chaves` | chave secreta do Supabase de testes | **sim** |
-| `LEADS_STORE` | `memoria` força a lista na memória | opcional | **não usar** | **nunca** (o servidor recusa) | não |
-| `AMBIENTE_DE_TESTES` | `sim` mostra a faixa de testes e pede para não indexar | opcional | opcional | **`sim`** | não |
+| Variável | Para quê | Banco local | Vercel | É segredo? |
+|---|---|---|---|---|
+| `FIREBASE_PROJECT_ID` | qual projeto Firebase | `demo-vivilandia` | `project_id` do JSON da conta de serviço | não, mas não divulgar |
+| `FIREBASE_CLIENT_EMAIL` | quem é o servidor | vazio | `client_email` do JSON | não, mas não divulgar |
+| `FIREBASE_PRIVATE_KEY` | chave do servidor para ler e gravar | vazio | `private_key` do JSON | **sim** |
+| `FIRESTORE_EMULATOR_HOST` | endereço do banco local | `127.0.0.1:8080` | **nunca** (o servidor recusa em produção) | não |
+| `LEADS_STORE` | `memoria` força a lista na memória | não usar | **nunca** (o servidor recusa) | não |
+| `AMBIENTE_DE_TESTES` | `sim` mostra a faixa de testes e pede para não indexar | opcional | **`sim`** nos testes | não |
 
 Variáveis que a própria Vercel cria (não configure à mão): `VERCEL_ENV` (`production`, `preview`
-ou `development`) e `NODE_ENV`. O servidor usa `VERCEL_ENV=production` para exigir o Supabase.
+ou `development`) e `NODE_ENV`. O servidor usa `VERCEL_ENV=production` para exigir o Firebase.
 
 Variáveis só dos testes automáticos (no terminal, nunca na Vercel): `PW_CHROME_CHANNEL=chrome`
 (usa o Chrome instalado) e `PORT_E2E` (porta dos testes de tela, padrão 3100).
@@ -25,19 +39,22 @@ Variáveis só dos testes automáticos (no terminal, nunca na Vercel): `PW_CHROM
 ## Como conseguir cada valor
 
 ### Banco local
-```bash
-npm run db:iniciar
-npm run db:chaves        # copie API_URL e SERVICE_ROLE_KEY
-```
+Nada a buscar: use `demo-vivilandia` e `127.0.0.1:8080` ([guia 03](./03-BANCO-LOCAL.md)).
 
-### Supabase de testes (nuvem)
-1. Entre em supabase.com → seu projeto **vivilandia-testes** (criado no [guia 06](./06-DEPLOY-DE-TESTES-VERCEL.md)).
-2. **`SUPABASE_URL`**: botão **Connect** no topo do projeto, ou *Project Settings → Data API*,
-   campo *Project URL* (formato `https://<ref>.supabase.co`).
-3. **`SUPABASE_SERVICE_ROLE_KEY`**: *Project Settings → API Keys*.
-   - Use a **secret key** (`sb_secret_...`), ou, na aba de chaves antigas (*Legacy*), a `service_role`.
-   - **Nunca** use a *publishable/anon key* aqui: ela é a chave do navegador e não grava (a tabela não aceita).
-   - Os nomes das telas do Supabase mudam com o tempo; se não achar, procure por "API Keys" no painel.
+### Firebase na nuvem (conta de serviço)
+1. Em console.firebase.google.com, abra o projeto (`vivilandia-testes` nos testes; o de produção depois).
+2. Clique na engrenagem → **Configurações do projeto** → aba **Contas de serviço**.
+3. Em *SDK Admin do Firebase*, clique em **Gerar nova chave privada** → **Gerar chave**. Baixa um arquivo `.json`.
+4. Abra o arquivo num editor de texto e copie:
+   - `"project_id"` → **`FIREBASE_PROJECT_ID`**
+   - `"client_email"` → **`FIREBASE_CLIENT_EMAIL`** (termina em `.iam.gserviceaccount.com`)
+   - `"private_key"` → **`FIREBASE_PRIVATE_KEY`**: o valor inteiro, de `-----BEGIN PRIVATE KEY-----` até
+     `-----END PRIVATE KEY-----\n`, **com** os `\n` do jeito que estão no arquivo.
+     - Na Vercel: cole sem as aspas de fora. O servidor transforma os `\n` em quebras de linha.
+     - No `.env.local`: cole **entre aspas duplas**: `FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY-----\n"`.
+5. **Apague o arquivo `.json`** depois de copiar (e esvazie a lixeira). Ele nunca entra na pasta do
+   projeto: o `.gitignore` bloqueia `*-firebase-adminsdk-*.json` por segurança, mas não conte com isso.
+6. Cada ambiente tem sua própria chave: a de testes nunca vai para a produção, e vice-versa.
 
 ## Futuras (ainda não usadas pelo código)
 
@@ -53,6 +70,8 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ## Regras de segurança
 
 - Segredo nunca em: zip, print, mensagem, e-mail, log, issue do GitHub ou conversa com IA.
-- Na Vercel, marque as chaves como **Sensitive** ao criar.
-- Vazou uma chave? Siga `docs/operacao/INCIDENTES.md` (fase 1: gerar nova, trocar na Vercel, novo deploy, revogar a antiga).
-- Em produção (futuro): nunca `LEADS_STORE`, nunca `CONTA_LIMITE_POR_VISITANTE`, nunca `CNPJ_LOOKUP=simulado`.
+- Na Vercel, marque `FIREBASE_PRIVATE_KEY` como **Sensitive** ao criar.
+- Vazou a chave? Siga `docs/operacao/INCIDENTES.md` (fase 1: no Google Cloud, *IAM e administrador →
+  Contas de serviço → a conta → Chaves*, exclua a chave vazada; gere outra, troque na Vercel e faça novo deploy).
+- Em produção: nunca `LEADS_STORE`, nunca `FIRESTORE_EMULATOR_HOST`, nunca `CONTA_LIMITE_POR_VISITANTE`,
+  nunca `CNPJ_LOOKUP=simulado`.

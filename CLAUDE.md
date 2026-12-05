@@ -26,10 +26,12 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
 - Next.js 15 (App Router), React 19, TypeScript strict, Tailwind v4. Alias `@/` = raiz.
 - Código na raiz: `app/`, `components/`, `lib/`, `types/`. **Não existe `src/`.**
 - Servidor: rotas em `app/api`, regras em `lib/server`. Cada recurso tem `resolveX(env)` que escolhe
-  o store em memória (desenvolvimento e testes) ou Supabase (RLS ligado, sem políticas para o navegador;
-  o servidor usa a service role). Migrações em `supabase/migrations/AAAAMMDD_*.sql`, idempotentes.
-  Toda tabela nova precisa de `GRANT` explícito ao `service_role` (o Supabase deixou de liberar
-  tabelas novas automaticamente em 2026) e nenhum `GRANT` a `anon`/`authenticated` (teste em tests/unit/migracoes.test.ts).
+  o store em memória (desenvolvimento e testes) ou o **Firestore** (Firebase), acessado só pelo servidor com o
+  Admin SDK e a conta de serviço (`lib/server/firebase.ts`). O navegador nunca acessa o banco: `firestore.rules`
+  nega tudo (testes em tests/unit/firestore-regras.test.ts e, no emulador, `npm run db:regras`); nada de
+  configuração web do Firebase nem `NEXT_PUBLIC_FIREBASE_...`. Unicidade pelo id do documento + `create()`;
+  nenhum dado pessoal no id ou caminho do documento. Índices em `firestore.indexes.json`.
+  Decisão e motivos: `docs/decisoes/2026-12-05-FIREBASE.md`.
 - Antes de criar algo, procure se já existe regra, componente ou helper equivalente.
 
 ## Regras do produto
@@ -49,18 +51,19 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
   nunca há loja, preço ou chamada de compra no espaço da criança nem em material que chega às crianças na escola.
 
 ## Segurança
-- Segredos só no servidor, nunca com `NEXT_PUBLIC_`: `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`,
+- Segredos só no servidor, nunca com `NEXT_PUBLIC_`: `FIREBASE_PRIVATE_KEY`, `SESSION_SECRET`,
   `BACKOFFICE_ADMIN_TOKEN`, chaves de IA e pagamento.
 - Nenhum segredo, e-mail, código ou senha em logs, zips ou exemplos. Nenhum CNPJ real (use `makeCnpj` nos testes).
-- Produção nunca usa `LEADS_STORE`, `CONTA_LIMITE_POR_VISITANTE`, `CNPJ_LOOKUP=simulado` nem o provedor
+- Produção nunca usa `LEADS_STORE`, `FIRESTORE_EMULATOR_HOST`, `CONTA_LIMITE_POR_VISITANTE`, `CNPJ_LOOKUP=simulado` nem o provedor
   de pagamento "simulador".
-- Ambientes: computador (memória ou Supabase local via CLI), testes na Vercel Hobby protegida por login com
-  `AMBIENTE_DE_TESTES=sim` e Supabase Free só de testes (`vivilandia-testes`); produção só em Vercel Pro e Supabase pago.
+- Ambientes: computador (memória ou emulador do Firestore, projeto `demo-vivilandia`), testes na Vercel Hobby
+  protegida por login com `AMBIENTE_DE_TESTES=sim` e Firebase Spark só de testes (`vivilandia-testes`);
+  produção só em Vercel Pro e Firebase Blaze (São Paulo, backup agendado, alerta de orçamento).
   Guia: `docs/configuracao/`. Toda variável nova entra em `.env.example` e em `docs/configuracao/04-VARIAVEIS-DE-AMBIENTE.md`.
 - Recurso de fora (biblioteca, serviço, imagem, som, fonte, dados, IA), grátis ou pago: seguir
   `docs/decisoes/RECURSOS-GRATUITOS.md` antes de adotar. Pacote com licença de condição precisa de motivo em
   `CONDICOES_ACEITAS` (lib/recursos/licencas.ts); a CSP só libera o próprio site (teste em tests/unit/recursos-gratuitos.test.ts).
-  Produção nunca em Vercel Hobby nem Supabase Free.
+  Produção nunca em Vercel Hobby nem Firebase Spark.
 - Incidente de segurança (vazamento, invasão, chave exposta): seguir `docs/operacao/INCIDENTES.md`
   (prazos com `npm run incidente:prazos -- AAAA-MM-DD`). Logs sem dado pessoal nem objeto de erro inteiro
   (teste em tests/unit/logs-sem-dados-pessoais.test.ts).

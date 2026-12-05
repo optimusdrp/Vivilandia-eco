@@ -16,7 +16,7 @@ mas tudo some quando o servidor reinicia. É o jeito mais rápido de ver o proje
    cp .env.example .env.local                   # macOS e Linux
    Copy-Item .env.example .env.local            # Windows (PowerShell)
    ```
-   Deixe tudo em branco por enquanto: sem Supabase, o projeto usa a memória.
+   Deixe tudo em branco por enquanto: sem Firebase, o projeto usa a memória.
 5. **Rode:**
    ```bash
    npm run dev

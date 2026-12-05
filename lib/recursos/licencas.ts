@@ -93,6 +93,15 @@ export function condicaoRegistrada(pacote: string): boolean {
   );
 }
 
+/**
+ * Pacotes que não declaram a licença no package.json (o lock fica sem o campo) e cuja licença
+ * foi lida à mão no arquivo LICENSE do próprio pacote. Só vale para o pacote exato listado aqui.
+ */
+export const LICENCAS_LIDAS_NO_ARQUIVO: Record<string, string> = {
+  // limiter 1.1.5 (usado pelo firebase-admin): LICENSE com o texto da MIT, "Copyright (C) 2011 by John Hurliman". Lido em 05/12/2026.
+  limiter: "MIT",
+};
+
 /** Um pacote do package-lock.json, só com o que importa aqui. */
 export interface PacoteInstalado {
   nome: string;
@@ -106,7 +115,7 @@ export function pacotesDoLock(lock: { packages?: Record<string, { license?: stri
     .filter(([caminho]) => caminho !== "") // "" é o próprio projeto
     .map(([caminho, p]) => ({
       nome: caminho.replace(/^.*node_modules\//, ""),
-      licenca: p.license,
+      licenca: p.license ?? LICENCAS_LIDAS_NO_ARQUIVO[caminho.replace(/^.*node_modules\//, "")],
       dev: Boolean(p.dev),
     }));
 }

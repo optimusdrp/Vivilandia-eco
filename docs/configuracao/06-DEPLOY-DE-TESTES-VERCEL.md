@@ -1,7 +1,7 @@
 # 6. Deploy de testes na Vercel grátis
 
 Resultado: um endereço `https://<nome>.vercel.app` que **só abre para quem tem login na Vercel com
-acesso ao projeto**, com a faixa "Ambiente de testes" e gravando num Supabase só de testes.
+acesso ao projeto**, com a faixa "Ambiente de testes" e gravando num Firebase só de testes.
 
 > **Por que protegido?** O plano grátis da Vercel (Hobby) é só para uso pessoal e não comercial.
 > Enquanto o site é um teste fechado, sem divulgação e sem dados reais, ele cabe na política de
@@ -24,28 +24,26 @@ acesso ao projeto**, com a faixa "Ambiente de testes" e gravando num Supabase s�
    ```
    Se o zip já veio com a pasta `.git` (histórico), pule `git init` e o primeiro commit.
 
-## Parte 2 · Banco de testes no Supabase (Rafael)
+## Parte 2 · Banco de testes no Firebase (Rafael)
 
-1. Em supabase.com → **New project**:
+1. Em console.firebase.google.com → **Criar um projeto** (com a conta Google da Vivilândia):
    - Nome: `vivilandia-testes` (o nome deixa claro que não é o oficial).
-   - Região: **South America (São Paulo)**.
-   - Senha do banco: gere uma forte e guarde no gerenciador de senhas.
-   - Plano: Free.
-2. **Crie as tabelas** aplicando as migrações, **na ordem do nome dos arquivos**. Escolha um jeito:
-   - **Pelo painel (mais simples):** *SQL Editor → New query*, cole o conteúdo de
-     `supabase/migrations/20261122_lista_espera.sql`, clique **Run**; depois faça o mesmo com
-     `supabase/migrations/20261122_lista_espera_grants.sql`. Repita para cada migração nova que chegar.
-   - **Pelo terminal:**
-     ```bash
-     npx --yes supabase login
-     npx --yes supabase link --project-ref <ref do projeto>     # o ref está na URL do painel
-     npx --yes supabase db push                                  # aplica o que falta
-     ```
-3. Confira em *Table Editor* que `lista_espera` existe e mostra **RLS enabled**.
-4. Copie `SUPABASE_URL` e a chave secreta como explicado no [guia 04](./04-VARIAVEIS-DE-AMBIENTE.md#supabase-de-testes-nuvem).
+   - **Google Analytics: desligado** (o site não usa rastreamento).
+   - Plano: deixe o **Spark** (grátis). A produção será outro projeto, no Blaze ([guia 08](./08-CUIDADOS-E-PROXIMA-FASE.md)).
+2. **Crie o banco:** menu *Criação* (Build) → **Firestore Database** → **Criar banco de dados**:
+   - Edição: **Standard**.
+   - ID do banco: deixe `(default)`.
+   - Local: **`southamerica-east1` (São Paulo)**. Atenção: o local não pode ser trocado depois.
+   - Regras iniciais: **modo de produção** (tudo fechado).
+3. **Publique as regras do projeto:** em *Firestore Database → Regras*, apague o que estiver lá, cole o
+   conteúdo do arquivo `firestore.rules` do projeto e clique em **Publicar**.
+   Pelo terminal, o mesmo: `npx --yes firebase-tools@14 login` e
+   `npx --yes firebase-tools@14 deploy --only firestore --project vivilandia-testes`.
+4. Gere a conta de serviço e copie as três variáveis como explicado no
+   [guia 04](./04-VARIAVEIS-DE-AMBIENTE.md#firebase-na-nuvem-conta-de-serviço). Apague o `.json` depois.
 
-> Plano grátis do Supabase: o projeto **pausa depois de 1 semana com pouca atividade** e não tem backup
-> automático. Para testes tudo bem: se pausar, clique em *Resume project* no painel.
+> Plano Spark: cota grátis diária (leituras, gravações e 1 GiB guardado) e **sem backup agendado**.
+> Para testes tudo bem; se a cota do dia acabar, as gravações voltam no dia seguinte.
 
 ## Parte 3 · Projeto na Vercel (Rafael)
 
@@ -55,11 +53,12 @@ acesso ao projeto**, com a faixa "Ambiente de testes" e gravando num Supabase s�
 
    | Nome | Valor | Sensitive? |
    |---|---|---|
-   | `SUPABASE_URL` | Project URL do `vivilandia-testes` | não |
-   | `SUPABASE_SERVICE_ROLE_KEY` | chave secreta do `vivilandia-testes` | **sim** |
+   | `FIREBASE_PROJECT_ID` | `project_id` do JSON do `vivilandia-testes` | não |
+   | `FIREBASE_CLIENT_EMAIL` | `client_email` do JSON | não |
+   | `FIREBASE_PRIVATE_KEY` | `private_key` do JSON, inteira, com os `\n` | **sim** |
    | `AMBIENTE_DE_TESTES` | `sim` | não |
 
-   **Não** cadastre `LEADS_STORE` (o servidor recusa na produção da Vercel e a inscrição falha).
+   **Não** cadastre `LEADS_STORE` nem `FIRESTORE_EMULATOR_HOST` (o servidor recusa na produção da Vercel e a inscrição falha).
 4. Clique em **Deploy** e espere terminar.
 5. **Proteja o site (obrigatório nesta fase):** *Project → Settings → Deployment Protection →
    Vercel Authentication* → escolha **All Deployments** (protege também o endereço principal) → Save.
@@ -75,7 +74,7 @@ acesso ao projeto**, com a faixa "Ambiente de testes" e gravando num Supabase s�
 - [ ] Numa janela anônima, o endereço `.vercel.app` pede login da Vercel (não abre direto).
 - [ ] Logado, a página abre com a faixa amarela **"Ambiente de testes da Vivilândia"** no topo.
 - [ ] Uma inscrição com e-mail de teste (`teste@exemplo.invalid`) leva para "Acesso garantido".
-- [ ] A linha aparece em `lista_espera` no Supabase de testes.
+- [ ] O documento aparece na coleção `lista_espera` do Firestore de testes (console do Firebase → Firestore Database → Dados).
 - [ ] A mesma inscrição de novo não duplica.
 - [ ] No celular (ou no modo celular do navegador, 360 px), não há rolagem lateral.
 
@@ -85,4 +84,4 @@ Se a inscrição levar à página "Não deu certo": veja o [guia 07](./07-PROBLE
 
 Todo `git push` na `main` gera um deploy novo. Branches geram endereços de *Preview*, também protegidos.
 Trocou uma variável na Vercel? Faça **Redeploy** (a variável nova só vale num deploy novo).
-Chegou migração nova? Aplique no `vivilandia-testes` **antes** do push que depende dela.
+Mudaram as regras (`firestore.rules`) ou os índices (`firestore.indexes.json`)? Publique no `vivilandia-testes` **antes** do push que depende deles.

@@ -2,7 +2,7 @@
  * Q12 · O plano de incidentes parte de uma premissa: os logs da Vercel NÃO têm dado pessoal
  * (nenhum e-mail, nome, apelido, IP, senha, código, token ou dado de criança).
  * Assim, um vazamento de logs não vira incidente com dados pessoais, e os logs podem ser
- * compartilhados com o suporte da Vercel/Supabase durante uma investigação.
+ * compartilhados com o suporte da Vercel/Firebase durante uma investigação.
  *
  * Este teste varre app/, lib/ e components/ e falha se alguma chamada console.* receber:
  *  - uma variável com nome de dado pessoal (email, nome, apelido, ip, senha, token...);

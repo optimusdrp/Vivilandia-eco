@@ -19,8 +19,7 @@ cp .env.example .env.local   # deixe em branco para usar a memória
 npm run dev                  # http://localhost:3000
 ```
 
-Banco local (Supabase CLI + Docker): `npx --yes supabase init` (uma vez), `npm run db:iniciar` e
-`npm run db:chaves`; detalhes em [`docs/configuracao/03-BANCO-LOCAL.md`](./docs/configuracao/03-BANCO-LOCAL.md).
+Banco local (emulador do Firestore, precisa de Java 11+): `npm run db:iniciar`; detalhes em [`docs/configuracao/03-BANCO-LOCAL.md`](./docs/configuracao/03-BANCO-LOCAL.md).
 
 ## Conferências
 

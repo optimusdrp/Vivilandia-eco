@@ -7,7 +7,7 @@
  *  - o site pede aos buscadores para não indexar nada (metadado robots e cabeçalho X-Robots-Tag),
  *    para o endereço de testes não aparecer no Google e ninguém se inscrever nele achando que é o oficial.
  *
- * Não é segredo e não muda nenhuma regra de segurança: o servidor continua exigindo o Supabase
+ * Não é segredo e não muda nenhuma regra de segurança: o servidor continua exigindo o Firebase
  * num deploy de produção da Vercel (lib/server/lista-espera.ts), com ou sem esta variável.
  * A leitura acontece no servidor, durante o build e a renderização; nada disso vai para o navegador
  * além da própria faixa.

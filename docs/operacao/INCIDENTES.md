@@ -55,7 +55,7 @@ incidente (Instagram, grupos, imprensa) sem o texto aprovado pela coordenação.
 | Rafael Goldberg · Optimus DRP | *telefone e e-mail a preencher* |
 | Advogado / encarregado | *a definir* |
 | Vercel (hospedagem) | suporte pelo painel da Vercel (vercel.com/help) |
-| Supabase (banco de dados) | suporte pelo painel do Supabase (Support) |
+| Firebase / Google Cloud (banco de dados) | suporte pelo console do Google Cloud (Suporte) ou console do Firebase |
 | Provedor de e-mail, de pagamento, Google (IA) | *preencher quando contratados* |
 | ANPD | formulário eletrônico de Comunicação de Incidente de Segurança indicado em gov.br/anpd |
 | CERT.br (para notificar ataque vindo de fora) | cert.br, seção de notificação de incidentes |
@@ -70,14 +70,14 @@ incidente (Instagram, grupos, imprensa) sem o texto aprovado pela coordenação.
 - [ ] **Quem viu** avisa a coordenação e o técnico por telefone ou mensagem **sem colar dados pessoais, senhas ou chaves** na mensagem (escreva "chave do banco exposta", não a chave).
 - [ ] **Coordenação** abre o registro a partir do modelo em [INCIDENTES-MODELOS.md](./INCIDENTES-MODELOS.md#1-registro-do-incidente), com data e hora da ciência.
 - [ ] **Coordenação** roda `npm run incidente:prazos -- <data da ciência>` (ou pede ao técnico) e anota as datas no registro.
-- [ ] **Técnico** salva evidências **antes** de mudar qualquer coisa: prints com data e hora, logs da Vercel e do Supabase do período, link do que vazou. Nada de apagar repositório, conta ou mensagem "para esconder".
+- [ ] **Técnico** salva evidências **antes** de mudar qualquer coisa: prints com data e hora, logs da Vercel e do Google Cloud (Firestore) do período, link do que vazou. Nada de apagar repositório, conta ou mensagem "para esconder".
 - [ ] Ninguém envia dados do incidente para ferramentas de IA, nem coloca dados pessoais em chats abertos.
 
 ### Fase 1 · Conter (horas): parar o estrago
 
 Faça o que se aplica; anote no registro **o que foi feito, por quem e a que horas**.
 
-- [ ] **Chave ou segredo vazado** (SUPABASE_SERVICE_ROLE_KEY, SESSION_SECRET, BACKOFFICE_ADMIN_TOKEN, chaves de IA, e-mail ou pagamento) · **técnico**:
+- [ ] **Chave ou segredo vazado** (FIREBASE_PRIVATE_KEY da conta de serviço, SESSION_SECRET, BACKOFFICE_ADMIN_TOKEN, chaves de IA, e-mail ou pagamento) · **técnico**:
   1. gerar uma chave nova no painel do serviço;
   2. trocar a variável na Vercel (Produção **e** Preview) e fazer novo deploy (a Vercel só lê a variável nova num deploy novo);
   3. revogar a chave antiga no serviço;
@@ -85,8 +85,8 @@ Faça o que se aplica; anote no registro **o que foi feito, por quem e a que hor
   Trocar o SESSION_SECRET desconecta todo mundo: é esperado.
 - [ ] **Conta de administradora comprometida** · técnico + coordenação: trocar a senha, zerar a verificação em duas etapas, derrubar as sessões, conferir o registro de ações do backoffice para ver o que a conta fez.
 - [ ] **Versão do site com defeito de segurança** · técnico: voltar para a versão anterior pela Vercel (rollback), depois corrigir com calma.
-- [ ] **Banco exposto ou acesso estranho** · técnico: conferir RLS e GRANTs das tabelas (o teste `tests/unit/migracoes.test.ts` descreve o esperado), bloquear o acesso suspeito, considerar pausar a função afetada.
-- [ ] **Problema num fornecedor** (Vercel, Supabase, e-mail, pagamento) · técnico: abrir chamado com o fornecedor e pedir, por escrito, o que foi afetado e desde quando.
+- [ ] **Banco exposto ou acesso estranho** · técnico: conferir no console do Firebase que as regras publicadas do Firestore são as de `firestore.rules` (tudo fechado; o teste `tests/unit/firestore-regras.test.ts` descreve o esperado) e quais contas de serviço têm chaves ativas (Google Cloud → IAM → Contas de serviço), bloquear o acesso suspeito, considerar pausar a função afetada.
+- [ ] **Problema num fornecedor** (Vercel, Firebase/Google Cloud, e-mail, pagamento) · técnico: abrir chamado com o fornecedor e pedir, por escrito, o que foi afetado e desde quando.
 - [ ] **Extorsão ("pague ou publicamos")** · coordenação + jurídico: não responder nem pagar sem o jurídico; guardar a mensagem como evidência.
 
 ### Fase 2 · Avaliar (até o fim do dia seguinte): o que foi afetado e qual o risco
@@ -110,7 +110,7 @@ autenticação (senhas, códigos); dados protegidos por sigilo; ou dados em larg
 
 | Onde | Dados | Quem | Hoje? |
 |---|---|---|---|
-| Supabase · `lista_espera` | nome, e-mail, perfil (família/escola/professor), origem do link, data e versão do consentimento | adultos | **sim** |
+| Firestore · coleção `lista_espera` | nome, e-mail, perfil (família/escola/professor), origem do link, data e versão do consentimento | adultos | **sim** |
 | Memória do servidor (limite de envios) | resumo (hash) do IP, apagado em minutos | visitantes | sim, sem guardar |
 | Logs da Vercel | nenhum dado pessoal (garantido por `tests/unit/logs-sem-dados-pessoais.test.ts`) | — | sim |
 | Contas das famílias e das crianças | e-mail e senha do responsável; **apelido e faixa etária da criança** | adultos e **crianças** | v1 |

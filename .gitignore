@@ -10,8 +10,11 @@ playwright-report
 test-results
 *.zip
 
-# Supabase CLI (banco local): arquivos temporários; o config.toml deve ir para o Git
-supabase/.temp
-supabase/.branches
+# Firebase: logs e dados do emulador local, e a conta de serviço baixada (segredo: nunca no Git)
+firebase-debug.log
+firestore-debug.log
+.firebase/
+*-firebase-adminsdk-*.json
+conta-de-servico*.json
 docs/marketing/pecas/fase1-story-video-pre-lancamento/story.html
 docs/marketing/pecas/fase1-story-video-3-acesso/story.html

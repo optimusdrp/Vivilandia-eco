@@ -1,0 +1,16 @@
+rules_version = '2';
+// Regras do Firestore da Vivilândia.
+//
+// Ninguém lê nem grava pelo navegador ou pelo app: nenhuma regra libera acesso.
+// Só o servidor (app/api + lib/server) acessa o banco, com o Admin SDK e a conta de serviço,
+// que não passa por estas regras. É o equivalente ao "RLS ligado, sem políticas" do Supabase.
+//
+// Nunca troque "if false" por outra condição sem um item do backlog aprovado e um teste
+// (tests/unit/firestore-regras.test.ts confere que tudo continua fechado).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}

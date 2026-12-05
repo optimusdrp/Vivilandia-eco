@@ -116,7 +116,7 @@ describe("POST /api/lista-de-espera", () => {
   it("produção sem banco: 503 e o log não contém e-mail nem nome", async () => {
     vi.stubEnv("LEADS_STORE", "");
     vi.stubEnv("VERCEL_ENV", "production");
-    vi.stubEnv("SUPABASE_URL", "");
+    vi.stubEnv("FIREBASE_PROJECT_ID", "");
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const r = await POST(pedido(valido));
     expect(r.status).toBe(503);

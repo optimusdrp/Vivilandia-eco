@@ -8,35 +8,32 @@
 `npm run dev -- -p 3001` e abra http://localhost:3001.
 
 ## Inscrição some depois de reiniciar
-Você está no modo memória (sem `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY`, ou com `LEADS_STORE=memoria`).
+Você está no modo memória (sem `FIREBASE_PROJECT_ID` e o resto da configuração, ou com `LEADS_STORE=memoria`).
 Para gravar de verdade, siga o [guia 03](./03-BANCO-LOCAL.md).
 
-## `npm run db:iniciar` dá erro de Docker
-- O Docker Desktop precisa estar aberto e rodando (`docker info`).
-- Windows: ligue o WSL 2 nas configurações do Docker Desktop.
-- "Cannot find project ref" ou "config.toml not found": rode `npx --yes supabase init` na raiz (guia 03, passo 2).
-- Portas 54321–54324 ocupadas: outro projeto Supabase local está rodando; pare-o com `npx supabase stop` na pasta dele.
+## `npm run db:iniciar` dá erro
+- "java: command not found" ou versão antiga: instale o Java 21 (Temurin) e abra um terminal novo (`java -version`).
+- "Port 8080 is not open" ou porta ocupada: outro programa usa a 8080 (ou a 4000 do painel). Feche-o, ou mude a
+  porta em `firebase.json` e no `FIRESTORE_EMULATOR_HOST` do `.env.local`.
+- "Could not find import directory": rode `npm run db:resetar` e ligue de novo.
+- Empresa com proxy: o download do emulador vem de `storage.googleapis.com`; se for bloqueado, peça liberação.
 
-## Chave do banco local recusada
-Sintoma: a inscrição vai para "Não deu certo" e o terminal mostra `lista_espera: falha ao gravar`.
-1. Rode `npm run db:chaves` e use o valor de `SERVICE_ROLE_KEY` (começa com `eyJ`), sem aspas.
-2. Se só existir `SECRET_KEY` (`sb_secret_...`) e ela for recusada no banco local, atualize o CLI
-   (`npx --yes supabase@latest status -o env`) e tente de novo. Esse problema já foi relatado com
-   algumas versões do CLI. Persistindo, avise o Rafael.
-3. Reinicie o `npm run dev` depois de mudar o `.env.local`.
-
-## Erro "permission denied for table lista_espera"
-Faltou a migração de permissões (`20261122_lista_espera_grants.sql`).
-- Local: `npm run db:resetar`.
-- Supabase de testes: rode o arquivo no *SQL Editor*.
+## O site ignora o banco local
+- Confira no `.env.local`: `FIREBASE_PROJECT_ID=demo-vivilandia` **e** `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`.
+  Com o emulador, o projeto **precisa** começar com `demo-` (senão o servidor ignora o emulador, por segurança).
+- Reinicie o `npm run dev` depois de mudar o `.env.local`.
 
 ## Inscrição falha na Vercel
 Abra *Vercel → Project → Logs* (os logs não mostram dados pessoais, de propósito) e veja a mensagem:
-- `Supabase não configurado em produção.` → faltam `SUPABASE_URL` ou `SUPABASE_SERVICE_ROLE_KEY` em **Production**; cadastre e faça **Redeploy**.
+- `Firebase não configurado em produção.` → falta uma das três variáveis do Firebase em **Production**, ou a
+  `FIREBASE_PRIVATE_KEY` foi colada errada (precisa começar com `-----BEGIN PRIVATE KEY-----`). Corrija e faça **Redeploy**.
 - `LEADS_STORE não pode ser configurado em produção.` → apague `LEADS_STORE` na Vercel e faça Redeploy.
-- `falha ao gravar (código 42501)` → permissão: aplique a migração de grants no Supabase de testes.
-- `falha ao gravar (código 42P01)` → a tabela não existe: aplique as migrações (guia 06, parte 2).
-- Projeto Supabase **pausado** → *Resume project* no painel.
+- `FIRESTORE_EMULATOR_HOST não pode ser configurado em produção.` → apague essa variável na Vercel e faça Redeploy.
+- `falha ao gravar (código NOT_FOUND)` → o banco Firestore não foi criado no projeto (guia 06, parte 2, passo 2).
+- `falha ao gravar (código PERMISSION_DENIED)` → a conta de serviço não tem permissão no projeto: gere a chave de novo
+  em *Contas de serviço* do **mesmo** projeto (o `FIREBASE_PROJECT_ID` precisa ser o desse projeto).
+- `falha ao gravar (código UNAUTHENTICATED)` → chave revogada ou errada: gere outra e troque na Vercel.
+- `falha ao gravar (código RESOURCE_EXHAUSTED)` → a cota grátis do dia acabou (plano Spark): volta amanhã.
 
 ## A faixa "Ambiente de testes" não aparece na Vercel
 Confira `AMBIENTE_DE_TESTES=sim` em Production e faça **Redeploy** (a faixa é montada no build).

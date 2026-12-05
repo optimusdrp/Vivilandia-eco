@@ -1,65 +1,54 @@
-# 3. Banco de dados local (Supabase CLI + Docker)
+# 3. Banco de dados local (emulador do Firestore)
 
-O Supabase CLI sobe no seu computador o mesmo conjunto que roda na nuvem: banco Postgres,
-API de dados e o painel (Studio). Ele aplica sozinho as migrações de `supabase/migrations/`.
-Sem custo e sem internet depois da primeira vez.
+O banco da Vivilândia é o **Firestore**, do Firebase (Google). No computador usamos o **emulador
+oficial do Firestore**: o mesmo banco, rodando na sua máquina, com as mesmas regras de acesso
+(`firestore.rules`). Sem custo, sem conta e sem internet depois da primeira vez.
+
+O projeto local se chama `demo-vivilandia`. Projetos que começam com `demo-` **nunca falam com a
+nuvem**: mesmo que alguém tenha feito login no Firebase, nada sai da sua máquina.
 
 ## Primeira vez
 
-1. **Abra o Docker Desktop** e espere ele dizer que está rodando (`docker info` responde sem erro).
-2. **Prepare a configuração do banco local** (uma vez só, na raiz do projeto):
-   ```bash
-   npx --yes supabase init
-   ```
-   - Ele cria `supabase/config.toml` e mantém as migrações que já existem.
-   - Se perguntar sobre configurações do VS Code/Deno, responda **N** (não usamos Edge Functions).
-   - Se disser que já existe `config.toml`, pule este passo.
-   - O `config.toml` **vai para o Git** (não tem segredo). Não mude as portas sem necessidade.
-3. **Suba o banco:**
+1. **Confira o Java** (o emulador é um programa Java): `java -version` precisa mostrar 11 ou mais
+   novo. Se não tiver, instale o Java 21 (Temurin, em adoptium.net), que é gratuito.
+2. **Ligue o banco local** (na raiz do projeto, num terminal só para ele):
    ```bash
    npm run db:iniciar
    ```
-   A primeira vez demora (baixa as imagens do Docker). No fim aparecem os endereços:
-   - API: `http://127.0.0.1:54321`
-   - Studio (painel): `http://127.0.0.1:54323`
-   - Banco direto: `postgresql://postgres:postgres@127.0.0.1:54322/postgres`
-4. **Pegue a chave do servidor:**
+   A primeira vez baixa o emulador (uns 60 MB). No fim aparecem os endereços:
+   - Firestore: `127.0.0.1:8080`
+   - Painel (Emulator UI): http://127.0.0.1:4000
+3. **Configure o `.env.local`:**
    ```bash
-   npm run db:chaves
+   FIREBASE_PROJECT_ID=demo-vivilandia
+   FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
    ```
-   Procure a linha `SERVICE_ROLE_KEY="eyJ..."`. Essa chave só vale no seu computador,
-   mas trate-a como segredo assim mesmo (não cole em mensagem nem em print).
-5. **Configure o `.env.local`:**
-   ```bash
-   SUPABASE_URL=http://127.0.0.1:54321
-   SUPABASE_SERVICE_ROLE_KEY=<valor de SERVICE_ROLE_KEY, sem aspas>
-   ```
+   Deixe `FIREBASE_CLIENT_EMAIL` e `FIREBASE_PRIVATE_KEY` em branco (o emulador não usa chave).
    Confira que **não** há `LEADS_STORE=memoria` ativo (se houver, ele força a memória).
-6. **Rode o projeto:** `npm run dev` e envie uma inscrição de teste em http://localhost:3000.
-7. **Confira no Studio** (http://127.0.0.1:54323) → *Table Editor* → `lista_espera`: a linha de teste aparece.
+4. **Rode o projeto** em outro terminal: `npm run dev` e envie uma inscrição de teste em http://localhost:3000.
+5. **Confira no painel** (http://127.0.0.1:4000) → *Firestore* → coleção `lista_espera`: o documento de teste aparece.
+   O nome do documento é um código (o "hash" do e-mail), de propósito: o e-mail não aparece no endereço do documento.
 
 ## No dia a dia
 
 | Comando | O que faz |
 |---|---|
-| `npm run db:iniciar` | sobe o banco local (os dados de antes continuam lá) |
-| `npm run db:parar` | desliga o banco local (os dados ficam guardados no Docker) |
-| `npm run db:status` | mostra endereços e se está rodando |
-| `npm run db:chaves` | mostra URL e chaves no formato de variável de ambiente |
-| `npm run db:resetar` | **apaga os dados locais** e aplica todas as migrações de novo |
-
-Use `db:resetar` sempre que uma migração nova chegar num zip (ou quando quiser começar do zero).
+| `npm run db:iniciar` | liga o banco local; os dados da última vez voltam (ficam em `.firebase/dados-locais`, fora do Git) |
+| `Ctrl+C` no terminal do banco | desliga e salva os dados de teste |
+| `npm run db:resetar` | **apaga os dados locais salvos** (com o banco desligado) |
+| `npm run db:regras` | liga um emulador temporário, roda os testes de integração (regras e gravação) e desliga |
 
 ## Regras
 
 - O banco local é só para **dados de teste inventados**. Nada de lista real de inscritos,
   nada de dado de criança, nem "só para testar".
-- Migração nova sempre em `supabase/migrations/AAAAMMDD_descricao.sql`, **idempotente**
-  (pode rodar duas vezes sem erro). Tabela nova precisa de `GRANT` explícito para `service_role`
-  e nenhum acesso para `anon`/`authenticated` (o teste `tests/unit/migracoes.test.ts` confere).
+- **O navegador nunca acessa o banco.** As regras (`firestore.rules`) negam tudo; só o servidor,
+  com o Admin SDK, lê e grava. Coleção nova não muda as regras: continua fechada. O teste
+  `tests/unit/firestore-regras.test.ts` confere o arquivo, e `npm run db:regras` confere no emulador.
+- Índices novos (para consultas com mais de um filtro) entram em `firestore.indexes.json`.
+- Não existem "migrações" como no SQL: o formato de cada documento é definido no código do servidor
+  (`lib/server`), e uma mudança de formato precisa funcionar com os documentos antigos.
 
-## Se a chave não funcionar
+## Se não ligar
 
-Versões recentes do CLI mostram também `SECRET_KEY="sb_secret_..."`. Prefira a `SERVICE_ROLE_KEY`
-(o formato `eyJ...`). Se a sua versão só mostrar a `SECRET_KEY` e a gravação der "Invalid API key",
-veja o [guia 07](./07-PROBLEMAS-COMUNS.md#chave-do-banco-local-recusada).
+Veja o [guia 07](./07-PROBLEMAS-COMUNS.md#npm-run-dbiniciar-dá-erro).

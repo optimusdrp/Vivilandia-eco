@@ -111,7 +111,7 @@ export async function POST(req: Request) {
     return responder(corpo.formulario, req, 200, { ok: true });
   } catch (e) {
     // Log sem dados pessoais: só o tipo do problema.
-    // Configuração errada: mensagem nossa. Falha no banco: só o código técnico (SQLSTATE).
+    // Configuração errada: mensagem nossa. Falha no banco: só o código técnico do Firestore (ex.: PERMISSION_DENIED).
     console.error(
       e instanceof ConfiguracaoInvalida || e instanceof ErroAoGravar
         ? `lista-de-espera: ${e.message}`

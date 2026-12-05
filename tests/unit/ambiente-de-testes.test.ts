@@ -1,7 +1,7 @@
 /**
  * Fase de testes na Vercel grátis: com AMBIENTE_DE_TESTES=sim o site avisa que é teste
  * e pede para não ser indexado; sem a variável, nada muda.
- * E a regra de segurança continua: num deploy de produção da Vercel o servidor exige o Supabase,
+ * E a regra de segurança continua: num deploy de produção da Vercel o servidor exige o Firebase,
  * mesmo marcado como ambiente de testes (não existe atalho para a memória lá).
  */
 import { afterEach, describe, expect, it } from "vitest";
@@ -46,7 +46,7 @@ describe("ambiente de testes", () => {
     expect((await cabecalhos()).some((h) => h.key === "X-Robots-Tag")).toBe(false);
   });
 
-  it("produção da Vercel continua exigindo o Supabase, mesmo em ambiente de testes", () => {
+  it("produção da Vercel continua exigindo o Firebase, mesmo em ambiente de testes", () => {
     expect(() => resolveListaEspera({ VERCEL_ENV: "production", AMBIENTE_DE_TESTES: "sim" })).toThrow(ConfiguracaoInvalida);
     expect(() =>
       resolveListaEspera({ VERCEL_ENV: "production", AMBIENTE_DE_TESTES: "sim", LEADS_STORE: "memoria" }),
@@ -55,11 +55,12 @@ describe("ambiente de testes", () => {
 });
 
 describe("log de falha ao gravar (usado no guia de problemas)", () => {
-  it("leva só o código técnico do Postgres e descarta qualquer outro texto", async () => {
+  it("leva só o código técnico do Firestore e descarta qualquer outro texto", async () => {
     const { ErroAoGravar } = await import("@/lib/server/lista-espera");
-    expect(new ErroAoGravar("42501").message).toBe("lista_espera: falha ao gravar (código 42501)");
-    expect(new ErroAoGravar("42P01").sqlstate).toBe("42P01");
-    expect(new ErroAoGravar("pessoa@exemplo.invalid").sqlstate).toBe("desconhecido");
+    expect(new ErroAoGravar(7).message).toBe("lista_espera: falha ao gravar (código PERMISSION_DENIED)");
+    expect(new ErroAoGravar("not-found").codigo).toBe("NOT_FOUND");
+    expect(new ErroAoGravar("pessoa@exemplo.invalid").codigo).toBe("desconhecido");
+    expect(new ErroAoGravar(99).codigo).toBe("desconhecido");
     expect(new ErroAoGravar(undefined).message).toContain("desconhecido");
   });
 });
