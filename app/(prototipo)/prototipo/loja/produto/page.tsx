@@ -1,11 +1,45 @@
-/** Loja · tela 2: página do produto (kit físico). Avisos de segurança e idade em destaque. */
-import Link from "next/link";
+"use client";
+
+/** Loja · tela 2: página do produto conectada ao Firestore cart. */
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ShellLoja } from "@/components/prototipo/ShellLoja";
 import { Selo, SeloPilar } from "@/components/prototipo/ui";
 import { FRETE_EXEMPLO, PRODUTOS, brl } from "@/lib/prototipo/dados";
+import { useFirebase } from "@/components/firebase/FirebaseProvider";
+import { addToCart } from "@/lib/firebase/services";
 
 export default function ProdutoLoja() {
+  const router = useRouter();
+  const { user, signInWithGoogle } = useFirebase();
+  const [quantidade, setQuantidade] = useState(1);
+  const [salvando, setSalvando] = useState(false);
+
   const p = PRODUTOS[0]!;
+
+  async function colocarNoCarrinho() {
+    let activeUid = user?.uid;
+    if (!activeUid) {
+      const signed = await signInWithGoogle("familia");
+      if (!signed) return;
+      activeUid = signed.uid;
+    }
+    setSalvando(true);
+    try {
+      await addToCart(activeUid, {
+        productId: p.id,
+        nome: p.nome,
+        tipo: p.tipo,
+        preco: p.preco,
+        emoji: p.emoji,
+        quantidade,
+      });
+      router.push("/prototipo/loja/carrinho");
+    } finally {
+      setSalvando(false);
+    }
+  }
+
   return (
     <ShellLoja>
       <p className="mb-4 text-sm text-tinta-suave">Loja › Kits físicos › {p.nome}</p>
@@ -40,12 +74,23 @@ export default function ProdutoLoja() {
             ⚠️ <b>Indicado a partir de 3 anos, com um adulto.</b> Contém peças pequenas (sementes): guarde fora do alcance quando não estiver em uso.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="inline-flex min-h-12 items-center gap-4 rounded-full bg-white px-4 font-bold ring-1 ring-areia">
-              <span aria-hidden="true">−</span> 1 <span aria-hidden="true">+</span>
-            </span>
-            <Link href="/prototipo/loja/carrinho" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-terra px-6 font-bold text-white">
-              Colocar no carrinho
-            </Link>
+            <div className="inline-flex min-h-12 items-center gap-4 rounded-full bg-white px-4 font-bold ring-1 ring-areia">
+              <button type="button" onClick={() => setQuantidade((q) => Math.max(1, q - 1))} aria-label="Diminuir quantidade">
+                −
+              </button>
+              <span>{quantidade}</span>
+              <button type="button" onClick={() => setQuantidade((q) => Math.min(20, q + 1))} aria-label="Aumentar quantidade">
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              disabled={salvando}
+              onClick={() => void colocarNoCarrinho()}
+              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-terra px-6 font-bold text-white hover:bg-terra-escura disabled:opacity-60"
+            >
+              {salvando ? "Salvando no carrinho…" : "Colocar no carrinho"}
+            </button>
           </div>
         </div>
       </div>

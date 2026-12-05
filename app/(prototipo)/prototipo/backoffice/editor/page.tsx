@@ -1,27 +1,74 @@
+"use client";
+
 /**
- * Backoffice · tela 3: editor de conteúdo com prévia no celular e agendamento.
- * Fluxo: rascunho → revisão → agendado/publicado. O livro-jogo só aparece com o item do catálogo publicado.
+ * Backoffice · tela 3: editor de conteúdo sincronizado com Firestore (/catalog + /audit_logs).
  */
-import { AvisoBackoffice } from "@/components/prototipo/AvisoBackoffice";
+import { useState } from "react";
+import { AvisoBackoffice, TOM_SITUACAO } from "@/components/prototipo/AvisoBackoffice";
 import { MENU_BACKOFFICE } from "@/components/prototipo/menus";
 import { ShellApp } from "@/components/prototipo/ShellApp";
-import { Botao, Campo, Cartao, Selo } from "@/components/prototipo/ui";
+import { Cartao, Selo } from "@/components/prototipo/ui";
+import { useFirebase } from "@/components/firebase/FirebaseProvider";
+import { BannerLoginApp } from "@/components/firebase/ContaFirebase";
+import { saveCatalogItem } from "@/lib/firebase/services";
+import type { Pilar, Situacao } from "@/lib/prototipo/dados";
 
 const USUARIO = { nome: "Vivi Pretz", detalhe: "Administradora", inicial: "V" };
+const ETAPAS: Situacao[] = ["Rascunho", "Em revisão", "Agendado", "Publicado"];
 
 export default function EditorBackoffice() {
+  const { user, profile, isAdmin } = useFirebase();
+  const [code, setCode] = useState("MAT-118");
+  const [titulo, setTitulo] = useState("Salada arco-íris sem fogo");
+  const [tipo, setTipo] = useState("Receita");
+  const [pilar, setPilar] = useState<Pilar>("cozinhar");
+  const [faixa, setFaixa] = useState("3 a 6 anos");
+  const [tempo, setTempo] = useState("20 min");
+  const [quando, setQuando] = useState("05/12/2026 08:00");
+  const [avisoSeguranca, setAvisoSeguranca] = useState(
+    "Para crianças pequenas, tomatinho inteiro pode causar engasgo: sempre em 4 pedaços.",
+  );
+  const [situacao, setSituacao] = useState<Situacao>("Em revisão");
+  const [salvando, setSalvando] = useState(false);
+  const [feedback, setFeedback] = useState("");
+
+  async function salvarComSituacao(proximaSituacao: Situacao) {
+    if (!user || !isAdmin) return;
+    setSalvando(true);
+    setFeedback("");
+    try {
+      await saveCatalogItem(user.uid, profile?.displayName ?? user.displayName ?? "Administradora", {
+        code,
+        titulo,
+        tipo,
+        pilar,
+        faixa,
+        tempo,
+        situacao: proximaSituacao,
+        quando: proximaSituacao === "Publicado" ? "publicado agora" : quando,
+        avisoSeguranca,
+      });
+      setSituacao(proximaSituacao);
+      setFeedback(`Conteúdo salvo no Firestore como "${proximaSituacao}" e registrado na auditoria.`);
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  const idxAtual = ETAPAS.indexOf(situacao);
+
   return (
     <ShellApp app="Backoffice" itens={MENU_BACKOFFICE} ativo="/prototipo/backoffice/editor" usuario={USUARIO} aviso={<AvisoBackoffice />}>
+      <BannerLoginApp mensagem="Entre com a conta administradora Google para salvar conteúdos editoriais no Firestore." />
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-semibold">Salada arco-íris sem fogo</h1>
-        <Selo tom="amarelo">Em revisão</Selo>
-        <span className="text-sm text-tinta-suave">MAT-118 · versão 4 · salvo há 1 min</span>
+        <h1 className="text-3xl font-semibold">{titulo || "Novo conteúdo"}</h1>
+        <Selo tom={TOM_SITUACAO[situacao]}>{situacao}</Selo>
+        <span className="text-sm text-tinta-suave">{code}</span>
       </div>
 
-      {/* Etapas do fluxo editorial */}
       <ol className="mb-6 grid grid-cols-2 gap-2 text-center text-xs font-bold sm:grid-cols-4">
-        {["Rascunho", "Revisão", "Agendado", "Publicado"].map((e, i) => (
-          <li key={e} className={`rounded-full px-3 py-2 ${i < 1 ? "bg-broto/40 text-folha-escura" : i === 1 ? "bg-milho text-tinta" : "bg-white text-tinta-suave ring-1 ring-areia"}`}>
+        {ETAPAS.map((e, i) => (
+          <li key={e} className={`rounded-full px-3 py-2 ${i < idxAtual ? "bg-broto/40 text-folha-escura" : i === idxAtual ? "bg-milho text-tinta" : "bg-white text-tinta-suave ring-1 ring-areia"}`}>
             {i + 1}. {e}
           </li>
         ))}
@@ -29,62 +76,136 @@ export default function EditorBackoffice() {
 
       <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
         <Cartao>
-          <form className="grid gap-4">
-            <Campo id="titulo" rotulo="Título" valor="Salada arco-íris sem fogo" />
-            <div className="grid gap-4 sm:grid-cols-3">
-              <Campo id="faixa" rotulo="Faixa etária" valor="3 a 6 anos" />
-              <Campo id="tempo" rotulo="Tempo" valor="20 min" />
-              <Campo id="porcoes" rotulo="Porções" valor="2" />
-            </div>
-            <div className="grid gap-2">
-              <p className="text-sm font-bold">Passos</p>
-              {[
-                ["A criança faz", "Lavar as folhas de alface e os tomatinhos."],
-                ["Só o adulto", "Cortar os tomatinhos em 4 pedaços."],
-                ["A criança faz", "Rasgar as folhas com as mãos."],
-              ].map(([q, t], i) => (
-                <div key={i} className="flex items-center gap-3 rounded-2xl border-2 border-areia p-3">
-                  <span className="cursor-grab text-tinta-suave" aria-hidden="true">
-                    ⠿
-                  </span>
-                  <Selo tom={q === "Só o adulto" ? "terra" : "verde"}>{q}</Selo>
-                  <span className="flex-1 text-sm">{t}</span>
-                  <span aria-hidden="true">🔊</span>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl bg-milho/30 p-3 text-sm">
-              ⚠️ <b>Aviso de segurança:</b> para crianças pequenas, tomatinho inteiro pode causar engasgo: sempre em 4 pedaços.
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Campo id="agenda" rotulo="Publicar em" valor="05/12/2026 08:00" dica="Fica escondido para as famílias até essa data." />
+          <form className="grid gap-4" onSubmit={(e) => e.preventDefault()}>
+            <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
               <div className="grid gap-1.5">
-                <span className="text-sm font-bold">Narração</span>
-                <span className="flex min-h-12 items-center gap-2 rounded-2xl border-2 border-areia px-4 text-sm">🎙️ narracao-mat118.mp3 · 0:48</span>
+                <label htmlFor="ed-code" className="text-sm font-bold">
+                  Código
+                </label>
+                <input
+                  id="ed-code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  maxLength={20}
+                  className="min-h-12 rounded-2xl border-2 border-areia bg-white px-4"
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <label htmlFor="ed-titulo" className="text-sm font-bold">
+                  Título
+                </label>
+                <input
+                  id="ed-titulo"
+                  value={titulo}
+                  onChange={(e) => setTitulo(e.target.value)}
+                  maxLength={120}
+                  className="min-h-12 rounded-2xl border-2 border-areia bg-white px-4"
+                />
               </div>
             </div>
+            <div className="grid gap-4 sm:grid-cols-4">
+              <div className="grid gap-1.5">
+                <label htmlFor="ed-tipo" className="text-sm font-bold">
+                  Tipo
+                </label>
+                <select id="ed-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className="min-h-12 rounded-2xl border-2 border-areia bg-white px-3">
+                  <option value="Receita">Receita</option>
+                  <option value="Livro-jogo">Livro-jogo</option>
+                  <option value="Jogo">Jogo</option>
+                  <option value="Rádio">Rádio</option>
+                  <option value="Plano de aula">Plano de aula</option>
+                </select>
+              </div>
+              <div className="grid gap-1.5">
+                <label htmlFor="ed-pilar" className="text-sm font-bold">
+                  Pilar
+                </label>
+                <select id="ed-pilar" value={pilar} onChange={(e) => setPilar(e.target.value as Pilar)} className="min-h-12 rounded-2xl border-2 border-areia bg-white px-3">
+                  <option value="plantar">Plantar</option>
+                  <option value="colher">Colher</option>
+                  <option value="cozinhar">Cozinhar</option>
+                </select>
+              </div>
+              <div className="grid gap-1.5">
+                <label htmlFor="ed-faixa" className="text-sm font-bold">
+                  Faixa etária
+                </label>
+                <input id="ed-faixa" value={faixa} onChange={(e) => setFaixa(e.target.value)} maxLength={40} className="min-h-12 rounded-2xl border-2 border-areia bg-white px-4" />
+              </div>
+              <div className="grid gap-1.5">
+                <label htmlFor="ed-tempo" className="text-sm font-bold">
+                  Tempo
+                </label>
+                <input id="ed-tempo" value={tempo} onChange={(e) => setTempo(e.target.value)} maxLength={30} className="min-h-12 rounded-2xl border-2 border-areia bg-white px-4" />
+              </div>
+            </div>
+            <div className="grid gap-1.5">
+              <label htmlFor="ed-seguranca" className="text-sm font-bold">
+                Aviso de segurança
+              </label>
+              <textarea
+                id="ed-seguranca"
+                rows={2}
+                value={avisoSeguranca}
+                onChange={(e) => setAvisoSeguranca(e.target.value)}
+                maxLength={300}
+                className="rounded-2xl border-2 border-areia bg-milho/20 p-3 text-sm"
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <label htmlFor="ed-agenda" className="text-sm font-bold">
+                Publicar em / nota
+              </label>
+              <input id="ed-agenda" value={quando} onChange={(e) => setQuando(e.target.value)} maxLength={80} className="min-h-12 rounded-2xl border-2 border-areia bg-white px-4" />
+            </div>
+            {feedback && (
+              <p role="status" className="rounded-2xl bg-broto/25 p-3 text-sm font-bold text-folha-escura">
+                {feedback}
+              </p>
+            )}
             <div className="flex flex-wrap gap-3">
-              <Botao href="#">Aprovar e agendar</Botao>
-              <Botao href="#" claro>
-                Devolver para o rascunho
-              </Botao>
+              <button
+                type="button"
+                disabled={!isAdmin || salvando}
+                onClick={() => void salvarComSituacao("Publicado")}
+                className="inline-flex min-h-11 items-center rounded-full bg-folha px-5 font-bold text-white hover:bg-folha-escura disabled:opacity-50"
+              >
+                {salvando ? "Salvando…" : "Publicar agora"}
+              </button>
+              <button
+                type="button"
+                disabled={!isAdmin || salvando}
+                onClick={() => void salvarComSituacao("Agendado")}
+                className="inline-flex min-h-11 items-center rounded-full bg-terra px-5 font-bold text-white hover:bg-terra-escura disabled:opacity-50"
+              >
+                Aprovar e agendar
+              </button>
+              <button
+                type="button"
+                disabled={!isAdmin || salvando}
+                onClick={() => void salvarComSituacao("Rascunho")}
+                className="inline-flex min-h-11 items-center rounded-full border-2 border-folha px-5 font-bold text-folha-escura hover:bg-folha/10 disabled:opacity-50"
+              >
+                Salvar rascunho
+              </button>
             </div>
           </form>
         </Cartao>
 
-        {/* Prévia como a família vai ver no celular */}
         <div>
           <p className="mb-3 text-sm font-bold text-tinta-suave">Prévia no celular da família</p>
           <div className="mx-auto w-full max-w-[300px] rounded-[2.5rem] bg-tinta p-3 shadow-xl">
             <div className="overflow-hidden rounded-[2rem] bg-creme">
               <div className="grid aspect-[4/3] place-items-center bg-ceu text-7xl" aria-hidden="true">
-                🥗
+                {pilar === "plantar" ? "🌱" : pilar === "colher" ? "🧺" : "🥗"}
               </div>
               <div className="grid gap-2 p-4">
-                <p className="font-[family-name:var(--font-titulo)] text-xl font-semibold text-folha-escura">Salada arco-íris sem fogo</p>
-                <p className="text-xs text-tinta-suave">20 min · 3 a 6 anos · sem fogo</p>
+                <p className="font-[family-name:var(--font-titulo)] text-xl font-semibold text-folha-escura">{titulo}</p>
+                <p className="text-xs text-tinta-suave">
+                  {tempo} · {faixa} · {tipo}
+                </p>
                 <span className="w-fit rounded-full bg-broto/40 px-3 py-1 text-xs font-bold">A criança faz</span>
-                <p className="text-sm">Lavar as folhas de alface e os tomatinhos.</p>
+                <p className="text-xs text-tinta-suave">{avisoSeguranca}</p>
                 <span className="mt-2 rounded-full bg-terra py-2 text-center text-sm font-bold text-white">Começar</span>
               </div>
             </div>

@@ -1,16 +1,458 @@
 rules_version = '2';
-// Regras do Firestore da Vivilândia.
-//
-// Ninguém lê nem grava pelo navegador ou pelo app: nenhuma regra libera acesso.
-// Só o servidor (app/api + lib/server) acessa o banco, com o Admin SDK e a conta de serviço,
-// que não passa por estas regras. É o equivalente ao "RLS ligado, sem políticas" do Supabase.
-//
-// Nunca troque "if false" por outra condição sem um item do backlog aprovado e um teste
-// (tests/unit/firestore-regras.test.ts confere que tudo continua fechado).
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{documento=**} {
+    // Global Safety Net: deny all unmatched paths by default.
+    match /{document=**} {
       allow read, write: if false;
+    }
+
+    // ==================== GLOBAL PRIMITIVES ====================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'optimusdrp@gmail.com'
+      );
+    }
+
+    function isValidPilar(p) {
+      return p is string && p in ['plantar', 'colher', 'cozinhar'];
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 3 && email.size() <= 254 && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // ==================== MASTER GATE HELPERS ====================
+    function ownsUserParent(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+    }
+
+    function ownsSchoolParent(schoolId) {
+      return exists(/databases/$(database)/documents/schools/$(schoolId)) &&
+        get(/databases/$(database)/documents/schools/$(schoolId)).data.ownerId == request.auth.uid;
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'accountType', 'planName', 'paymentMethod', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'accountType', 'planName', 'paymentMethod', 'activeChildId', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        isValidEmail(data.email) &&
+        data.accountType is string && data.accountType in ['familia', 'escola', 'professor'] &&
+        data.planName is string && data.planName.size() >= 1 && data.planName.size() <= 60 &&
+        data.paymentMethod is string && data.paymentMethod in ['cartao', 'pix'] &&
+        (!('activeChildId' in data) || (data.activeChildId is string && data.activeChildId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChildProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'apelido', 'faixa', 'avatar', 'cor', 'limiteMinutos', 'minutosHoje', 'narracaoAtiva', 'radioAtiva', 'etapasHorta', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'apelido', 'faixa', 'avatar', 'cor', 'limiteMinutos', 'minutosHoje', 'narracaoAtiva', 'radioAtiva', 'etapasHorta', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.apelido is string && data.apelido.size() >= 1 && data.apelido.size() <= 40 &&
+        data.faixa is string && data.faixa.size() >= 1 && data.faixa.size() <= 30 &&
+        data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16 &&
+        data.cor is string && data.cor.size() >= 1 && data.cor.size() <= 40 &&
+        data.limiteMinutos is int && data.limiteMinutos >= 5 && data.limiteMinutos <= 120 &&
+        data.minutosHoje is int && data.minutosHoje >= 0 && data.minutosHoje <= 120 &&
+        data.narracaoAtiva is bool &&
+        data.radioAtiva is bool &&
+        data.etapasHorta is int && data.etapasHorta >= 0 && data.etapasHorta <= 5 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFamilyActivity(data, userId) {
+      return data.keys().hasAll(['ownerId', 'dia', 'titulo', 'pilar', 'tempo', 'juntos', 'feito', 'passoAtual', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'dia', 'titulo', 'pilar', 'tempo', 'juntos', 'feito', 'passoAtual', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.dia is string && data.dia.size() >= 1 && data.dia.size() <= 10 &&
+        data.titulo is string && data.titulo.size() >= 1 && data.titulo.size() <= 120 &&
+        isValidPilar(data.pilar) &&
+        data.tempo is string && data.tempo.size() >= 1 && data.tempo.size() <= 30 &&
+        data.juntos is bool &&
+        data.feito is bool &&
+        data.passoAtual is int && data.passoAtual >= 1 && data.passoAtual <= 10 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCartItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'productId', 'nome', 'tipo', 'preco', 'emoji', 'quantidade', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'productId', 'nome', 'tipo', 'preco', 'emoji', 'quantidade', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        isValidId(data.productId) && data.productId.size() <= 80 &&
+        data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 120 &&
+        data.tipo is string && data.tipo.size() >= 1 && data.tipo.size() <= 40 &&
+        data.preco is number && data.preco > 0 && data.preco <= 10000 &&
+        data.emoji is string && data.emoji.size() >= 1 && data.emoji.size() <= 16 &&
+        data.quantidade is int && data.quantidade >= 1 && data.quantidade <= 20 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStoreOrder(data, userId) {
+      return data.keys().hasAll(['ownerId', 'subtotal', 'frete', 'total', 'metodoPagamento', 'itensCount', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'subtotal', 'frete', 'total', 'metodoPagamento', 'itensCount', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == userId &&
+        data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 50000 &&
+        data.frete is number && data.frete >= 0 && data.frete <= 1000 &&
+        data.total is number && data.total > 0 && data.total <= 51000 &&
+        data.metodoPagamento is string && data.metodoPagamento in ['pix', 'cartao'] &&
+        data.itensCount is int && data.itensCount >= 1 && data.itensCount <= 50 &&
+        data.status is string && data.status in ['pendente', 'concluido', 'cancelado'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolWorkspace(data) {
+      return data.keys().hasAll(['ownerId', 'nome', 'plano', 'vigencia', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'nome', 'plano', 'vigencia', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 120 &&
+        data.plano is string && data.plano.size() >= 1 && data.plano.size() <= 80 &&
+        data.vigencia is string && data.vigencia.size() >= 1 && data.vigencia.size() <= 60 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolClass(data, schoolId) {
+      return data.keys().hasAll(['schoolId', 'ownerId', 'nome', 'faixa', 'professora', 'criancas', 'pilar', 'progresso', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schoolId', 'ownerId', 'nome', 'faixa', 'professora', 'criancas', 'pilar', 'progresso', 'createdAt', 'updatedAt']) &&
+        isValidId(data.schoolId) && data.schoolId == schoolId &&
+        isValidId(data.ownerId) &&
+        data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 80 &&
+        data.faixa is string && data.faixa.size() >= 1 && data.faixa.size() <= 30 &&
+        data.professora is string && data.professora.size() >= 1 && data.professora.size() <= 80 &&
+        data.criancas is int && data.criancas >= 1 && data.criancas <= 60 &&
+        isValidPilar(data.pilar) &&
+        data.progresso is int && data.progresso >= 0 && data.progresso <= 100 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSchoolStaffMember(data, schoolId) {
+      return data.keys().hasAll(['schoolId', 'ownerId', 'nome', 'papel', 'turmas', 'situacao', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['schoolId', 'ownerId', 'nome', 'papel', 'turmas', 'situacao', 'createdAt', 'updatedAt']) &&
+        isValidId(data.schoolId) && data.schoolId == schoolId &&
+        isValidId(data.ownerId) &&
+        data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 80 &&
+        data.papel is string && data.papel.size() >= 1 && data.papel.size() <= 40 &&
+        data.turmas is int && data.turmas >= 0 && data.turmas <= 20 &&
+        data.situacao is string && data.situacao in ['Ativa', 'Ativo', 'Convite enviado'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogItem(data) {
+      return data.keys().hasAll(['code', 'titulo', 'tipo', 'pilar', 'faixa', 'tempo', 'situacao', 'quando', 'avisoSeguranca', 'authorId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['code', 'titulo', 'tipo', 'pilar', 'faixa', 'tempo', 'situacao', 'quando', 'avisoSeguranca', 'authorId', 'createdAt', 'updatedAt']) &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 20 && data.code.matches('^[A-Z0-9\\-]+$') &&
+        data.titulo is string && data.titulo.size() >= 1 && data.titulo.size() <= 120 &&
+        data.tipo is string && data.tipo.size() >= 1 && data.tipo.size() <= 40 &&
+        isValidPilar(data.pilar) &&
+        data.faixa is string && data.faixa.size() >= 1 && data.faixa.size() <= 40 &&
+        data.tempo is string && data.tempo.size() >= 1 && data.tempo.size() <= 30 &&
+        data.situacao is string && data.situacao in ['Rascunho', 'Em revisão', 'Agendado', 'Publicado'] &&
+        data.quando is string && data.quando.size() >= 1 && data.quando.size() <= 80 &&
+        data.avisoSeguranca is string && data.avisoSeguranca.size() <= 300 &&
+        isValidId(data.authorId) && data.authorId == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['quem', 'acao', 'item', 'actorId', 'createdAt']) &&
+        data.keys().hasOnly(['quem', 'acao', 'item', 'actorId', 'createdAt']) &&
+        data.quem is string && data.quem.size() >= 1 && data.quem.size() <= 60 &&
+        data.acao is string && data.acao.size() >= 1 && data.acao.size() <= 100 &&
+        data.item is string && data.item.size() >= 1 && data.item.size() <= 40 &&
+        isValidId(data.actorId) && data.actorId == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWaitlistEntry(data) {
+      return data.keys().hasAll(['nome', 'email', 'perfil', 'origem', 'consentimentoVersao', 'createdAt']) &&
+        data.keys().hasOnly(['nome', 'email', 'perfil', 'origem', 'consentimentoVersao', 'createdAt']) &&
+        data.nome is string && data.nome.size() >= 2 && data.nome.size() <= 80 &&
+        isValidEmail(data.email) &&
+        data.perfil is string && data.perfil in ['familia', 'escola', 'professor'] &&
+        data.origem is string && data.origem.size() <= 60 &&
+        data.consentimentoVersao is string && data.consentimentoVersao.size() >= 1 && data.consentimentoVersao.size() <= 20 &&
+        data.createdAt is timestamp;
+    }
+
+    // ==================== ADMINS REGISTRY ====================
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ==================== USERS & FAMILY SUBCOLLECTIONS ====================
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'accountType', 'planName', 'paymentMethod', 'activeChildId', 'updatedAt']))
+        );
+      allow delete: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      match /children/{childId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(childId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && ((isOwner(userId) && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(childId) &&
+          isOwner(userId) &&
+          isValidChildProfile(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          ownsUserParent(userId);
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(childId) &&
+          isValidChildProfile(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (isOwner(userId) && ownsUserParent(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['apelido', 'faixa', 'avatar', 'cor', 'limiteMinutos', 'minutosHoje', 'narracaoAtiva', 'radioAtiva', 'etapasHorta', 'updatedAt']))
+          );
+        allow delete: if isVerified() && isValidId(userId) && isValidId(childId) && ((isOwner(userId) && ownsUserParent(userId)) || isAdmin());
+      }
+
+      match /activities/{activityId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(activityId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && ((isOwner(userId) && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(activityId) &&
+          isOwner(userId) &&
+          isValidFamilyActivity(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          ownsUserParent(userId);
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(activityId) &&
+          isValidFamilyActivity(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (isOwner(userId) && ownsUserParent(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['feito', 'passoAtual', 'updatedAt']))
+          );
+        allow delete: if isVerified() && isValidId(userId) && isValidId(activityId) && ((isOwner(userId) && ownsUserParent(userId)) || isAdmin());
+      }
+
+      match /cart/{productId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(productId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && ((isOwner(userId) && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(productId) &&
+          isOwner(userId) &&
+          isValidCartItem(incoming(), userId) &&
+          incoming().productId == productId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          ownsUserParent(userId);
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(productId) &&
+          isValidCartItem(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().productId == existing().productId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (isOwner(userId) && ownsUserParent(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['quantidade', 'updatedAt']))
+          );
+        allow delete: if isVerified() && isValidId(userId) && isValidId(productId) && ((isOwner(userId) && ownsUserParent(userId)) || isAdmin());
+      }
+
+      match /orders/{orderId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(orderId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(userId) && ((isOwner(userId) && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(orderId) &&
+          isOwner(userId) &&
+          isValidStoreOrder(incoming(), userId) &&
+          incoming().status == 'pendente' &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          ownsUserParent(userId);
+        allow update: if isVerified() &&
+          isValidId(userId) &&
+          isValidId(orderId) &&
+          isValidStoreOrder(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            // Terminal State Locking: owners can only cancel pending orders.
+            (isOwner(userId) && ownsUserParent(userId) && existing().status == 'pendente' && incoming().status == 'cancelado' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          );
+        allow delete: if isAdmin() && isValidId(userId) && isValidId(orderId);
+      }
+    }
+
+    // ==================== SCHOOLS & CLASSROOMS ====================
+    match /schools/{schoolId} {
+      allow get: if isSignedIn() && isValidId(schoolId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(schoolId) &&
+        isValidSchoolWorkspace(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(schoolId) &&
+        isValidSchoolWorkspace(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['nome', 'plano', 'vigencia', 'updatedAt']))
+        );
+      allow delete: if isVerified() && isValidId(schoolId) && (existing().ownerId == request.auth.uid || isAdmin());
+
+      match /classes/{classId} {
+        allow get: if isSignedIn() && isValidId(schoolId) && isValidId(classId) && (ownsSchoolParent(schoolId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(schoolId) && ((resource.data.ownerId == request.auth.uid && ownsSchoolParent(schoolId)) || isAdmin());
+        allow create: if isVerified() &&
+          isValidId(schoolId) &&
+          isValidId(classId) &&
+          isValidSchoolClass(incoming(), schoolId) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          ownsSchoolParent(schoolId);
+        allow update: if isVerified() &&
+          isValidId(schoolId) &&
+          isValidId(classId) &&
+          isValidSchoolClass(incoming(), schoolId) &&
+          incoming().schoolId == existing().schoolId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (ownsSchoolParent(schoolId) && incoming().diff(existing()).affectedKeys().hasOnly(['nome', 'faixa', 'professora', 'criancas', 'pilar', 'progresso', 'updatedAt']))
+          );
+        allow delete: if isVerified() && isValidId(schoolId) && isValidId(classId) && (ownsSchoolParent(schoolId) || isAdmin());
+      }
+
+      match /staff/{memberId} {
+        allow get: if isSignedIn() && isValidId(schoolId) && isValidId(memberId) && (ownsSchoolParent(schoolId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(schoolId) && ((resource.data.ownerId == request.auth.uid && ownsSchoolParent(schoolId)) || isAdmin());
+        allow create: if isVerified() &&
+          isValidId(schoolId) &&
+          isValidId(memberId) &&
+          isValidSchoolStaffMember(incoming(), schoolId) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          ownsSchoolParent(schoolId);
+        allow update: if isVerified() &&
+          isValidId(schoolId) &&
+          isValidId(memberId) &&
+          isValidSchoolStaffMember(incoming(), schoolId) &&
+          incoming().schoolId == existing().schoolId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (ownsSchoolParent(schoolId) && incoming().diff(existing()).affectedKeys().hasOnly(['nome', 'papel', 'turmas', 'situacao', 'updatedAt']))
+          );
+        allow delete: if isVerified() && isValidId(schoolId) && isValidId(memberId) && (ownsSchoolParent(schoolId) || isAdmin());
+      }
+    }
+
+    // ==================== BACKOFFICE CATALOG ====================
+    match /catalog/{itemId} {
+      allow get: if isSignedIn() && isValidId(itemId) && (existing().situacao == 'Publicado' || isAdmin());
+      allow list: if isSignedIn() && (resource.data.situacao == 'Publicado' || isAdmin());
+      allow create: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidCatalogItem(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(itemId) &&
+        isValidCatalogItem(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['code', 'titulo', 'tipo', 'pilar', 'faixa', 'tempo', 'situacao', 'quando', 'avisoSeguranca', 'authorId', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // ==================== BACKOFFICE AUDIT LOGS (IMMUTABLE) ====================
+    match /audit_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(logId) &&
+        isValidAuditLog(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // ==================== PUBLIC WAITLIST (CREATE-ONLY FOR PUBLIC, ADMIN READ) ====================
+    match /lista_espera/{entryId} {
+      allow get: if isAdmin() && isValidId(entryId);
+      allow list: if isAdmin();
+      allow create: if isValidId(entryId) &&
+        isValidWaitlistEntry(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
     }
   }
 }

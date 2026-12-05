@@ -1,0 +1,690 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated adult account profile (family, school coordinator, or teacher).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the adult user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified account email (PII restricted to owner and admin)."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["familia", "escola", "professor"],
+          "description": "Primary persona selected by the adult user."
+        },
+        "planName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Active family or school plan label."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cartao", "pix"],
+          "description": "Preferred billing payment method."
+        },
+        "activeChildId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Currently selected child profile document ID for Kids mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "accountType", "planName", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "LGPD-minimal child profile belonging to a parent account (nickname and age range only).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent user UID."
+        },
+        "apelido": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Child nickname chosen by the family."
+        },
+        "faixa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Age range label (e.g., 4 a 5 anos)."
+        },
+        "avatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "Emoji avatar representing the child."
+        },
+        "cor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Tailwind background color token for the avatar badge."
+        },
+        "limiteMinutos": {
+          "type": "integer",
+          "description": "Daily screen-time limit in minutes (5 to 120)."
+        },
+        "minutosHoje": {
+          "type": "integer",
+          "description": "Screen-time minutes recorded today (0 to 120)."
+        },
+        "narracaoAtiva": {
+          "type": "boolean",
+          "description": "Whether narration audio auto-plays for pre-readers."
+        },
+        "radioAtiva": {
+          "type": "boolean",
+          "description": "Whether Radio da Vivi is enabled for this child."
+        },
+        "etapasHorta": {
+          "type": "integer",
+          "description": "Garden progress steps completed (0 to 5)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "apelido", "faixa", "avatar", "cor", "limiteMinutos", "minutosHoje", "narracaoAtiva", "radioAtiva", "etapasHorta", "createdAt", "updatedAt"]
+    },
+    "FamilyActivity": {
+      "title": "FamilyActivity",
+      "description": "Weekly Plantar, Colher, and Cozinhar activity state for a family.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent user UID."
+        },
+        "dia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "description": "Day abbreviation (Seg, Ter, Qua, Qui, Sex, Sáb)."
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Activity title."
+        },
+        "pilar": {
+          "type": "string",
+          "enum": ["plantar", "colher", "cozinhar"],
+          "description": "Pedagogical pillar."
+        },
+        "tempo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Estimated duration label."
+        },
+        "juntos": {
+          "type": "boolean",
+          "description": "Whether the activity is designed to be done together with an adult."
+        },
+        "feito": {
+          "type": "boolean",
+          "description": "Whether the family marked the activity as completed."
+        },
+        "passoAtual": {
+          "type": "integer",
+          "description": "Current step index in the interactive activity guide (1 to 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "dia", "titulo", "pilar", "tempo", "juntos", "feito", "passoAtual", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item in an authenticated user's Loja shopping cart.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog product identifier."
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Product name."
+        },
+        "tipo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Product delivery type."
+        },
+        "preco": {
+          "type": "number",
+          "description": "Unit price in BRL."
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "Visual icon emoji."
+        },
+        "quantidade": {
+          "type": "integer",
+          "description": "Quantity selected (1 to 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "productId", "nome", "tipo", "preco", "emoji", "quantidade", "createdAt", "updatedAt"]
+    },
+    "StoreOrder": {
+      "title": "StoreOrder",
+      "description": "Checkout order recorded for a user in Loja.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner user UID."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal in BRL."
+        },
+        "frete": {
+          "type": "number",
+          "description": "Shipping cost in BRL."
+        },
+        "total": {
+          "type": "number",
+          "description": "Grand total in BRL."
+        },
+        "metodoPagamento": {
+          "type": "string",
+          "enum": ["pix", "cartao"],
+          "description": "Selected payment method."
+        },
+        "itensCount": {
+          "type": "integer",
+          "description": "Total number of items in the order."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pendente", "concluido", "cancelado"],
+          "description": "Order lifecycle status (concluido and cancelado are terminal)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "subtotal", "frete", "total", "metodoPagamento", "itensCount", "status", "createdAt", "updatedAt"]
+    },
+    "SchoolWorkspace": {
+      "title": "SchoolWorkspace",
+      "description": "School coordinator workspace storing institutional metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Coordinator user UID."
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "School name."
+        },
+        "plano": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Institutional license tier."
+        },
+        "vigencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "License validity window."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "nome", "plano", "vigencia", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Anonymous classroom cohort under a school (count and age range only, no identified students).",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent school workspace ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "School coordinator user UID."
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Class label (e.g., Infantil 3 · Manhã)."
+        },
+        "faixa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Age range."
+        },
+        "professora": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Assigned teacher label."
+        },
+        "criancas": {
+          "type": "integer",
+          "description": "Anonymous headcount (1 to 60)."
+        },
+        "pilar": {
+          "type": "string",
+          "enum": ["plantar", "colher", "cozinhar"],
+          "description": "Active bimester pillar."
+        },
+        "progresso": {
+          "type": "integer",
+          "description": "Bimester completion percentage (0 to 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["schoolId", "ownerId", "nome", "faixa", "professora", "criancas", "pilar", "progresso", "createdAt", "updatedAt"]
+    },
+    "SchoolStaffMember": {
+      "title": "SchoolStaffMember",
+      "description": "Teacher or coordinator invitation/member record under a school.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent school workspace ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "School coordinator user UID."
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Member display name or invited contact."
+        },
+        "papel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Role label (Professora, Professor, Coordenação)."
+        },
+        "turmas": {
+          "type": "integer",
+          "description": "Assigned class count (0 to 20)."
+        },
+        "situacao": {
+          "type": "string",
+          "enum": ["Ativa", "Ativo", "Convite enviado"],
+          "description": "Invitation/active status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["schoolId", "ownerId", "nome", "papel", "turmas", "situacao", "createdAt", "updatedAt"]
+    },
+    "CatalogItem": {
+      "title": "CatalogItem",
+      "description": "Editorial content item managed in the Backoffice (recipes, books, radio, lesson plans).",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Editorial catalog code (e.g., MAT-118)."
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Content title."
+        },
+        "tipo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Content type (Receita, Livro-jogo, Jogo, Rádio, Plano de aula)."
+        },
+        "pilar": {
+          "type": "string",
+          "enum": ["plantar", "colher", "cozinhar"],
+          "description": "Pedagogical pillar."
+        },
+        "faixa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Target age range."
+        },
+        "tempo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "description": "Duration label."
+        },
+        "situacao": {
+          "type": "string",
+          "enum": ["Rascunho", "Em revisão", "Agendado", "Publicado"],
+          "description": "Editorial workflow state."
+        },
+        "quando": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Human-readable schedule or publication note."
+        },
+        "avisoSeguranca": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Safety warning for adults supervising children."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID who created or last authored the item."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["code", "titulo", "tipo", "pilar", "faixa", "tempo", "situacao", "quando", "avisoSeguranca", "authorId", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable backoffice action log containing actor label, action, and item code (zero PII).",
+      "type": "object",
+      "properties": {
+        "quem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Team member display label."
+        },
+        "acao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Editorial action performed."
+        },
+        "item": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Affected item code."
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID who performed the action."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["quem", "acao", "item", "actorId", "createdAt"]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Waitlist registration entry with consent timestamp and version (PII restricted to admins).",
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Adult registrant name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Adult registrant email."
+        },
+        "perfil": {
+          "type": "string",
+          "enum": ["familia", "escola", "professor"],
+          "description": "Selected profile."
+        },
+        "origem": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Optional campaign origin tag."
+        },
+        "consentimentoVersao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "Privacy policy version accepted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["nome", "email", "perfil", "origem", "consentimentoVersao", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator marker document (read-only from client SDK).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin user UID."
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when admin role was granted."
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated adult user profile (owner and admin read/write only)."
+    },
+    "/users/{userId}/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "LGPD-minimal child profiles owned by the parent user."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/FamilyActivity" },
+      "description": "Weekly family activities owned by the parent user."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Shopping cart items owned by the authenticated user."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/StoreOrder" },
+      "description": "Store orders placed by the authenticated user."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/SchoolWorkspace" },
+      "description": "School coordinator workspace document."
+    },
+    "/schools/{schoolId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Anonymous school classes under a school workspace."
+    },
+    "/schools/{schoolId}/staff/{memberId}": {
+      "schema": { "$ref": "#/entities/SchoolStaffMember" },
+      "description": "School staff and invitations under a school workspace."
+    },
+    "/catalog/{itemId}": {
+      "schema": { "$ref": "#/entities/CatalogItem" },
+      "description": "Backoffice editorial catalog (admin write, published items readable by signed-in users)."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable backoffice action log (admin read and create only)."
+    },
+    "/lista_espera/{entryId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Pre-launch waitlist entries (validated create, admin-only read)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin lookup table (never client-writable)."
+    }
+  }
+}

@@ -10,6 +10,7 @@ import "./globals.css";
 import { SITE, faixaEtariaTexto } from "@/lib/site";
 import { emAmbienteDeTestes } from "@/lib/ambiente";
 import { FaixaAmbienteDeTestes } from "@/components/FaixaAmbienteDeTestes";
+import { FirebaseProvider } from "@/components/firebase/FirebaseProvider";
 
 export const metadata: Metadata = {
   title: {
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh antialiased">
         {/* Faixa "Ambiente de testes": só aparece com AMBIENTE_DE_TESTES=sim. */}
         <FaixaAmbienteDeTestes />
-        {children}
+        <FirebaseProvider>{children}</FirebaseProvider>
       </body>
     </html>
   );
