@@ -7,7 +7,6 @@
 import Link from "next/link";
 import { MarcaBroto } from "./Ilustracoes";
 import { SITE } from "@/lib/site";
-import { BotaoContaCabecalho } from "@/components/firebase/ContaFirebase";
 
 export const ATALHOS = [
   { href: "/#experimente", rotulo: "Experimente" },
@@ -41,15 +40,12 @@ export function Cabecalho() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <BotaoContaCabecalho />
-          <Link
-            href="/#acesso"
-            className="inline-flex min-h-11 items-center rounded-full bg-terra px-4 text-sm font-extrabold whitespace-nowrap text-white hover:bg-terra-escura sm:px-5 sm:text-base"
-          >
-            Garantir acesso
-          </Link>
-        </div>
+        <Link
+          href="/#acesso"
+          className="inline-flex min-h-11 items-center rounded-full bg-terra px-4 text-sm font-extrabold whitespace-nowrap text-white hover:bg-terra-escura sm:px-5 sm:text-base"
+        >
+          Garantir acesso
+        </Link>
       </div>
     </header>
   );

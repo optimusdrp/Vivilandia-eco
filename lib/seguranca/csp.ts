@@ -28,12 +28,11 @@ export function montarCsp(env: Env = process.env): string {
   const quadro = previaAiStudioLiberada(env) ? `'self' ${ORIGENS_PREVIA_AI_STUDIO.join(" ")}` : "'none'";
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://apis.google.com https://*.firebaseapp.com`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https://*.googleusercontent.com",
+    "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com",
-    "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
+    "connect-src 'self'",
     `frame-ancestors ${quadro}`,
     "form-action 'self'",
     "base-uri 'self'",

@@ -14,7 +14,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PERFIS, limparOrigem, validarInscricao, type Perfil } from "@/lib/lista-espera";
-import { saveWaitlistToFirestore } from "@/lib/firebase/services";
 
 type Erros = Partial<Record<"nome" | "email" | "perfil" | "consentimento", string>>;
 type Estado = "parado" | "enviando" | "pronto" | "falha";
@@ -72,19 +71,11 @@ export function FormularioListaEspera() {
     setErros({});
     setEstado("enviando");
     try {
-      const [resp] = await Promise.all([
-        fetch("/api/lista-de-espera", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...dados, consentimento: dados.consentimento === "on" }),
-        }),
-        typeof dados.site === "string" && dados.site.trim() !== ""
-          ? Promise.resolve("existente" as const)
-          : saveWaitlistToFirestore(previa.dados).catch((err) => {
-              console.error("Erro ao persistir lista de espera no Firestore:", err);
-              return null;
-            }),
-      ]);
+      const resp = await fetch("/api/lista-de-espera", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...dados, consentimento: dados.consentimento === "on" }),
+      });
       const json = (await resp.json().catch(() => ({}))) as { ok?: boolean; motivo?: string; erros?: Erros };
       if (resp.ok && json.ok) {
         setEstado("pronto");

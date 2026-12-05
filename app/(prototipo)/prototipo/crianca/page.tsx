@@ -1,16 +1,11 @@
-"use client";
-
 /**
- * Vivilândia das crianças · tela 1: início (conectada ao perfil ativo da criança no Firestore).
+ * Vivilândia das crianças · tela 1: início.
  * Pré-leitores: tudo por ícone grande + áudio; nenhum texto é obrigatório para entender.
  * Sem anúncios, sem loja, sem links externos, sem contadores de pontos.
  */
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShellCrianca } from "@/components/prototipo/ShellCrianca";
 import { BotaoOuvir } from "@/components/prototipo/ui";
-import { useFirebase } from "@/components/firebase/FirebaseProvider";
-import { subscribeChildren, type ChildProfileDoc } from "@/lib/firebase/services";
 
 const PORTAS = [
   { href: "/prototipo/crianca/atividade", emoji: "🌱", nome: "Plantar", cor: "bg-broto" },
@@ -22,35 +17,14 @@ const PORTAS = [
 ];
 
 export default function InicioCrianca() {
-  const { user, profile, authReady } = useFirebase();
-  const [children, setChildren] = useState<ChildProfileDoc[]>([]);
-
-  const uid = user?.uid;
-  useEffect(() => {
-    if (!authReady || !uid) {
-      setChildren([]);
-      return;
-    }
-    return subscribeChildren(uid, setChildren);
-  }, [authReady, uid]);
-
-  const ativa =
-    children.find((c) => c.id === profile?.activeChildId) ??
-    children[0] ?? {
-      apelido: "Girassol",
-      avatar: "🌻",
-      etapasHorta: 3,
-    };
-
   return (
-    <ShellCrianca titulo="Vivilândia" emoji="🌻" avatar={ativa.avatar}>
+    <ShellCrianca titulo="Vivilândia" emoji="🌻">
+      {/* Guia: a Vivi fala a instrução do dia */}
       <div className="flex flex-wrap items-center gap-4 rounded-[2rem] bg-white/90 p-4 shadow-md sm:p-6">
         <span aria-hidden="true" className="grid size-20 place-items-center rounded-full bg-areia text-5xl">
           👩‍🌾
         </span>
-        <p className="flex-1 font-[family-name:var(--font-titulo)] text-2xl font-semibold text-folha-escura sm:text-3xl">
-          Oi, {ativa.apelido}! Hoje tem salada colorida.
-        </p>
+        <p className="flex-1 font-[family-name:var(--font-titulo)] text-2xl font-semibold text-folha-escura sm:text-3xl">Oi, Girassol! Hoje tem salada colorida.</p>
         <BotaoOuvir />
       </div>
 
@@ -70,13 +44,14 @@ export default function InicioCrianca() {
         ))}
       </ul>
 
+      {/* A horta da criança: só mostra o caminho, sem pontos */}
       <div className="mt-8 flex items-center gap-4 rounded-[2rem] bg-white/80 p-4 shadow-sm">
         <span aria-hidden="true" className="text-4xl">
           🪴
         </span>
-        <div className="flex min-w-0 flex-1 flex-wrap gap-2" aria-label={`Sua horta cresceu ${ativa.etapasHorta} de 5 etapas`}>
+        <div className="flex min-w-0 flex-1 flex-wrap gap-2" aria-label="Sua horta cresceu 3 de 5 etapas">
           {["🌰", "🌱", "🌿", "🥬", "🥗"].map((e, i) => (
-            <span key={e} className={`grid size-10 place-items-center rounded-full text-xl sm:size-12 sm:text-2xl ${i < ativa.etapasHorta ? "bg-broto/50" : "bg-areia opacity-50"}`}>
+            <span key={e} className={`grid size-10 place-items-center rounded-full text-xl sm:size-12 sm:text-2xl ${i < 3 ? "bg-broto/50" : "bg-areia opacity-50"}`}>
               {e}
             </span>
           ))}
