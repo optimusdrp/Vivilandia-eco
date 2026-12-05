@@ -29,6 +29,7 @@ Na produção da Vercel, sem as três do Firebase o servidor recusa as inscriç�
 | `FIRESTORE_EMULATOR_HOST` | endereço do banco local | `127.0.0.1:8080` | **nunca** (o servidor recusa em produção) | não |
 | `LEADS_STORE` | `memoria` força a lista na memória | não usar | **nunca** (o servidor recusa) | não |
 | `AMBIENTE_DE_TESTES` | `sim` mostra a faixa de testes e pede para não indexar | opcional | **`sim`** nos testes | não |
+| `PREVIA_AI_STUDIO` | `sim` deixa a prévia do Google AI Studio mostrar o site num quadro; só vale em desenvolvimento (`npm run dev:aistudio` já liga) | opcional | **nunca** (ignorada em produção) | não |
 
 Variáveis que a própria Vercel cria (não configure à mão): `VERCEL_ENV` (`production`, `preview`
 ou `development`) e `NODE_ENV`. O servidor usa `VERCEL_ENV=production` para exigir o Firebase.

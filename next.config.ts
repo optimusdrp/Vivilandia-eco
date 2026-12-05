@@ -1,27 +1,9 @@
 import type { NextConfig } from "next";
 import { NAO_INDEXAR, emAmbienteDeTestes } from "./lib/ambiente";
+import { montarCsp } from "./lib/seguranca/csp";
 
-/**
- * Cabeçalhos de segurança para todas as páginas.
- * - A página não carrega nada de outros domínios (fontes e imagens são servidas pelo próprio site).
- * - frame-ancestors 'none' impede que outro site "embrulhe" a Vivilândia num iframe.
- * - form-action 'self' garante que o formulário só envia para o nosso servidor.
- * Em desenvolvimento o Next precisa de 'unsafe-eval' para o recarregamento rápido.
- */
-const isDev = process.env.NODE_ENV !== "production";
-
-const csp = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "frame-ancestors 'none'",
-  "form-action 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-].join("; ");
+// Regras da CSP e a única exceção (prévia do AI Studio, só em desenvolvimento): lib/seguranca/csp.ts.
+const csp = montarCsp();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

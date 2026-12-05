@@ -44,3 +44,12 @@ Confira `AMBIENTE_DE_TESTES=sim` em Production e faça **Redeploy** (a faixa é 
 ## Teste `recursos-gratuitos` falhou depois de instalar um pacote
 O pacote novo tem licença proibida, não conferida ou com condição. Siga
 `docs/decisoes/RECURSOS-GRATUITOS.md` antes de manter o pacote.
+
+## Prévia do Google AI Studio mostra "A conexão foi recusada"
+O site tem uma proteção que impede outros sites de mostrá-lo dentro de um quadro (`frame-ancestors 'none'`, contra
+golpes de clique escondido). A prévia do AI Studio é justamente um quadro dentro do site dele, então o navegador bloqueia.
+- No AI Studio, rode o app com `npm run dev:aistudio` (em vez de `npm run dev`). Esse comando libera só o AI Studio,
+  só em desenvolvimento. Regra e testes em `lib/seguranca/csp.ts` e `tests/unit/csp.test.ts`.
+- Num build ou deploy de produção a liberação é ignorada: o site publicado continua sem poder ser embrulhado.
+- O que o AI Studio muda no código não volta sozinho para o GitHub. Nunca aceite mudanças em `firestore.rules`,
+  `lib/server/`, `app/api/`, `lib/seguranca/` ou nas variáveis.

@@ -64,6 +64,8 @@ Backlog do novo ecossistema: https://claude.ai/artifact/FqzoFq9cVXNrYbup1ZznRj
   `docs/decisoes/RECURSOS-GRATUITOS.md` antes de adotar. Pacote com licença de condição precisa de motivo em
   `CONDICOES_ACEITAS` (lib/recursos/licencas.ts); a CSP só libera o próprio site (teste em tests/unit/recursos-gratuitos.test.ts).
   Produção nunca em Vercel Hobby nem Firebase Spark.
+- CSP em `lib/seguranca/csp.ts`: nada de outros domínios; `frame-ancestors 'none'`, com uma única exceção para a prévia do
+  Google AI Studio, só em desenvolvimento e com `PREVIA_AI_STUDIO=sim` (`npm run dev:aistudio`; teste em tests/unit/csp.test.ts).
 - Incidente de segurança (vazamento, invasão, chave exposta): seguir `docs/operacao/INCIDENTES.md`
   (prazos com `npm run incidente:prazos -- AAAA-MM-DD`). Logs sem dado pessoal nem objeto de erro inteiro
   (teste em tests/unit/logs-sem-dados-pessoais.test.ts).
